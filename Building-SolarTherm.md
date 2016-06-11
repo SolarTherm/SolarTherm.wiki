@@ -10,18 +10,17 @@ First install the OpenModelica environment (this assumes you want the 'release b
 
 Next download SolarTherm dependencies then download and build the SolarTherm code:
 
-cd ~
-sudo apt-get install git cmake python-scipy python-matplotlib python-pip
-sudo pip2 install dymat pyswarm cma
-git clone https://github.com/SolarTherm/SolarTherm.git solartherm
-cd solartherm
-cmake -DCMAKE_INSTALL_PREFIX=~/.local
-make -j4 install
+    cd ~
+    sudo apt-get install git cmake python-scipy python-matplotlib python-pip
+    sudo pip2 install dymat pyswarm cma
+    git clone https://github.com/SolarTherm/SolarTherm.git solartherm
+    cd solartherm
+    cmake -DCMAKE_INSTALL_PREFIX=~/.local
+    make -j4 install
 
 To quickly test that everything is running,
 
-cd ~/solartherm/examples
-. ../src/env/st_local_env
-st_simulate SimpleSystem.mo
-st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
-
+    cd ~/solartherm/examples
+    . ../src/env/st_local_env
+    st_simulate SimpleSystem.mo
+    st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
