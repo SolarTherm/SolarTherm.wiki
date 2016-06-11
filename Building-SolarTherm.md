@@ -15,8 +15,7 @@ Next download SolarTherm dependencies then download and build the SolarTherm cod
     sudo pip2 install dymat pyswarm cma
     git clone https://github.com/SolarTherm/SolarTherm.git solartherm
     cd solartherm
-    cmake -DCMAKE_INSTALL_PREFIX=~/.local
-    make -j4 install
+    cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
 
 To quickly test that everything is running,
 
@@ -32,3 +31,9 @@ And you can keep going with other simulations. If you want to remove the <env> v
     st_deactiviate
 
 See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with the various 'st_' scripts.
+
+If you later want to update your code to use newer stuff from this git repository, 
+
+    cd ~/solartherm
+    git pull
+    cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
