@@ -25,6 +25,10 @@ To quickly test that everything is running,
     st_simulate SimpleSystem.mo
     st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
 
+This last command will open a window with which you can see the full year simulation. You can also zoom in and see different parts of the simulation.
+
 And you can keep going with other simulations. If you want to remove the <env> variables without closing your terminal, you can run
 
     st_deactiviate
+
+See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with the various 'st_' scripts.
