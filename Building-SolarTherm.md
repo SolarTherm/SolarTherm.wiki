@@ -24,3 +24,5 @@ To quickly test that everything is running,
     . ../src/env/st_local_env
     st_simulate SimpleSystem.mo
     st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
+    # if you want to remove the <env> variables,
+    st_deactiviate
