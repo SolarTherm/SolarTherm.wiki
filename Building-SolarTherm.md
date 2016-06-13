@@ -1,6 +1,6 @@
 # Ubuntu 16.04
 
-First install the OpenModelica environment (this assumes you want the 'release branch; as of 11 Jun, this yields openmodelica 1.9.6 (`omc --version`) and omlib-modelica 3.2.1)
+First install the OpenModelica environment (this assumes you want the 'release' branch; as of 11 Jun, this yields openmodelica 1.9.6 (`omc --version`) and omlib-modelica 3.2.1) -- I had some problems with the 'stable' branch when I tried):
 
     for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
     wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
