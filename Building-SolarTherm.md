@@ -31,7 +31,7 @@ st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec
 
 This last command will open a window with which you can see the full year simulation. You can also zoom in and see different parts of the simulation.
 
-[[https://raw.github.com/solartherm/solartherm/blob/master/doc/img/simplesystem-plot.png|alt=Screenshot]]
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/simplesystem-plot.png|alt=Screenshot]]
 
 And you can keep going with other simulations. If you want to remove the <env> variables without closing your terminal, you can run
 
