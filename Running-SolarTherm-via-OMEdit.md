@@ -1,4 +1,4 @@
-Currently, only the 'Alberto' branch of SolarTherm works well with the OpenModelica tool 'OMEdit', a GUI-based tool for running SolarTherm simulations. There is not yet support for running financial calculations (those are so far implemented in Python in the 'master' branch of our code), but a full annual performance simulation is possible.
+Currently, only the 'Alberto' branch of SolarTherm works well with the OpenModelica tool 'OMEdit', a GUI-based tool for running Modelica simulations. There is not yet support for running financial calculations with OMEdit (those are so far implemented in Python in the 'master' branch of our code), but a full annual performance simulation is possible.
 
 Firstly you need to get the 'Alberto' branch code. It is suggested that you use the instructions for [[Building SolarTherm]], and then checkout the 'Alberto' branch by
 
