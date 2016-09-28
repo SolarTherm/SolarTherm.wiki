@@ -1,0 +1,35 @@
+Currently, only the 'Alberto' branch of SolarTherm works well with the OpenModelica tool 'OMEdit', a GUI-based tool for running SolarTherm simulations. There is not yet support for running financial calculations (those are so far implemented in Python in the 'master' branch of our code), but a full annual performance simulation is possible.
+
+Firstly you need to get the 'Alberto' branch code. It is suggested that you use the instructions for [[Building SolarTherm]], and then checkout the 'Alberto' branch by
+
+```sh
+cd ~/solartherm
+git checkout Alberto
+```
+Then, using the Ubuntu menu, search for OMEdit and run it. When the GUI appears (it takes ~1 min to load all its source files each time you launch), then select to open the SolarTherm 'package.mo' file (`~/solartherm/SolarTherm/package.mo`)
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-1.png|alt=omedit-1]]
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-2.png|alt=omedit-1]]
+
+Then set the 'working directory' to the same location as above:
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-3.png|alt=omedit-1]]
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-4.png|alt=omedit-1]]
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-5.png|alt=omedit-1]]
+
+Now, in the SolarTherm item in the left panel, open Examples→Solar Tower→SystemAnalysis_startup:
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-6.png|alt=omedit-1]]
+
+The model file should open. You can click the little 'connections' icon above the source pane in order to view the model diagram:
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-flowsheet.png|alt=omedit-1]]
+
+Then you can click the 'solve' button to run the simulation with the default parameters:
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-7.png|alt=omedit-1]]
+
+You will then be able to browse and plot calculation results.
