@@ -28,8 +28,19 @@ The model file should open. You can click the little 'connections' icon above th
 
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-flowsheet.png|alt=omedit-1]]
 
-Then you can click the 'solve' button to run the simulation with the default parameters:
+At this point you **should** just be able to click the 'solve' button to run the simulation with the default parameters:
 
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-7.png|alt=omedit-1]]
+
+But we found that our current models require a little bit more configuration. Go to the solver configuration and choose the 'Simulation Flags' tab, then set the Non-Linear Solver to `newton`.
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-1.png|alt=omedit-1]]
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-2.png|alt=omedit-1]]
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-3.png|alt=omedit-1]]
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-4.png|alt=omedit-1]]
+
+Having set that, you can run the simluation:
+
+[[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-6.png|alt=omedit-1]]
 
 You will then be able to browse and plot calculation results.
