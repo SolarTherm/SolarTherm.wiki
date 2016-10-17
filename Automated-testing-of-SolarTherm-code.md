@@ -1,6 +1,6 @@
-We use the [Travis](https://travis-ci.org/) framework ([docs](https://docs.travis-ci.com/)), for automated testing of the SolarTherm code. Travis file is set up in `.travis.yml`, which specifies the steps to set up OpenModelica, Python 2.7 etc on a Ubuntu 12.04 virtual machine ('precise' -- we want to  update this to 16.04 ASAP), then to compile and install our SolarTherm code and finally to test it.
+We use the [Travis](https://travis-ci.org/) framework ([docs](https://docs.travis-ci.com/)), for automated testing of the SolarTherm code. Travis configuration is set up in `.travis.yml`, which specifies the steps to set up OpenModelica, Python 2.7 etc on a Ubuntu 12.04 virtual machine ('precise' -- we want to  update this to 16.04 ASAP), then to compile and install our SolarTherm code and finally to test it.
 
-The Travis config specifies `ctest -V` as the command that actually runs the tests, once everything is built/installed (read more about [testing with CTest](https://cmake.org/Wiki/CMake/Testing_With_CTest))
+The Travis configturation `.travis.yml` specifies `ctest -V` as the command that actually runs the tests, once everything is built/installed (read more about [testing with CTest](https://cmake.org/Wiki/CMake/Testing_With_CTest))
 
 Tests are defined in `tests/CMakeLists.txt`, which in turn calls on just one test which is called `TestSolarTherm` and is run using  `./run_tests`. This command in turn runs tests/run_tests, which is a [Bash script](http://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html) that runs `python -m unittest` followed by a list of the filename stems of all the `*.py` files in the `tests/` directory (read more about the [Python `unittest` framework](https://docs.python.org/2/library/unittest.html)).
 
