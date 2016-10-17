@@ -34,3 +34,5 @@ show()
 The result is a very predictable inverse exponential curve, `x = exp(-t)`, as calculated by OpenModelica.
 
 If you would like an easy GUI to examine these results, you could try ModelicaRes, http://kdavies4.github.io/ModelicaRes/. I managed to run this, but it returned errors (perhaps due to missing annotations on this minimal model; I'm not sure).
+
+There is some more helpful description of OpenModelica and its implementation at http://solartherm.readthedocs.io/en/latest/openmodelica.html.
