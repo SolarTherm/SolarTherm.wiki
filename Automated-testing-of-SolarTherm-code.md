@@ -7,3 +7,5 @@ Tests are defined in `tests/CMakeLists.txt`, which in turn calls on just one tes
 The various Python scripts in the `tests` directory make use of our Python automation-of-Modelica modules eg `simulation`, `postproc` etc, in `src/python/scripts`. These modules and classes make it fairly nice and easy to load and run Modelica models and check what the results are (although further improvements are definitely possible, eg automated generation of result `.mat` filename, perhaps).
 
 There are also various Modelica files in this tests directory; these files are referenced by corresponding Python test scripts eg `TestOptimisation.mo` is called by `TestOptimisation.py`.
+
+Travis tests are run automatically when changes are committed to the SolarTherm code. The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
