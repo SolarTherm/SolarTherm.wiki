@@ -39,7 +39,7 @@ And you can keep going with other simulations. If you want to remove the <env> v
 st_deactiviate
 ```
 
-See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with the various 'st_' scripts.
+See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with [the various 'st_' scripts](http://solartherm.readthedocs.io/en/latest/usage.html).
 
 If you later want to update your code to use newer stuff from this git repository, 
 
