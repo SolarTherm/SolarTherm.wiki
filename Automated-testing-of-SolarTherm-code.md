@@ -28,4 +28,4 @@ cd ~/solartherm/tests/
 ctest -v TestSolarPosition.py
 ```
 
-Travis tests are run automatically when changes are committed to the SolarTherm code (please see the SolarTherm testing build history on [Travis CI](https://travis-ci.org/SolarTherm/SolarTherm/builds/)). The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
+Travis tests are run automatically when changes are committed to the SolarTherm code (please see the SolarTherm tests build history on [Travis CI](https://travis-ci.org/SolarTherm/SolarTherm/builds/)). The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
