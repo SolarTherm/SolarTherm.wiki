@@ -16,9 +16,16 @@ cd ~/solartherm/examples
 ```
 
 Before running a test case, make sure the Cmake software has been installed in the .local directory of your machine using the following command:
+
 ```sh
 cd solartherm
 cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
 ```
+Then, simply go to the tests directory and run a test case as follows (e.g. TestSolarPosition.py which tests the position of the Sun based on a set of data points taken as an input):
 
-Travis tests are run automatically when changes are committed to the SolarTherm code. The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
+```sh
+cd ~/solartherm/tests/ 
+ctest -v TestSolarPosition.py
+```
+
+Travis tests are run automatically when changes are committed to the SolarTherm code (please see: [] (https://travis-ci.org/SolarTherm/SolarTherm/builds)). The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
