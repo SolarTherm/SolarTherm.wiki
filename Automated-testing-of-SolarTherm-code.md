@@ -10,7 +10,9 @@ There are also various Modelica files in this tests directory; these files are r
 
 The following briefly walks you through how to run a test case in the tests directory. First of all, the environment variables should be activated through the following commad:
 
-`cd ~/solartherm/examples`
-`. ../src/env/st_local_env`
+`cd ~/solartherm/examples
+. ../src/env/st_local_env`
+
+
 
 Travis tests are run automatically when changes are committed to the SolarTherm code. The results are reported to [our Gitter feed](https://gitter.im/SolarTherm/SolarTherm) as well as via the small badge on our [main page](https://github.com/SolarTherm/SolarTherm) on Github.
