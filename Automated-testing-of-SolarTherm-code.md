@@ -10,8 +10,10 @@ There are also various Modelica files in this tests directory; these files are r
 
 The following briefly walks you through how to run a test case in the tests directory. First of all, the environment variables should be activated through the following commad:
 
-`cd ~/solartherm/examples
-. ../src/env/st_local_env`
+```cd ~/solartherm/examples
+. ../src/env/st_local_env```
+
+Before running a test case, make sure the Cmake software has been installed in the .local directory of your machine using the following command:
 
 
 
