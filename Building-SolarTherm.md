@@ -1,5 +1,6 @@
 # Ubuntu 16.04
 Note: Currently, there is a problem with regards to compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved.
+
 First install the OpenModelica environment (this assumes you want the 'release' branch; as of 11 Jun, this yields openmodelica 1.9.6 (`omc --version`) and omlib-modelica 3.2.1) -- I had some problems with the 'stable' branch when I tried):
 
 ```sh
