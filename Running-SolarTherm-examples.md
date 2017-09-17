@@ -1,5 +1,4 @@
-# Note:
-Currently, there is a problem relating the compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved. As such, at the moment SolarTherm only works on Ubuntu 16.04.3 LTS. In addition, users should use ` albterto-merge` branch in order to work with SolaTherm.
+****Note: Currently, there is a problem relating the compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved. As such, at the moment SolarTherm only works on Ubuntu 16.04.3 LTS. In addition, users should use ` albterto-merge` branch in order to work with SolaTherm.
 The following presents how to run the of example models available at SolarTherm. These examples include `SimpleSystem.mo`, `FuelSystem.mo`, `TroughWagner.mo` and `SolarFuelSystem.mo`. To run these models the `st_simulate` command should be used, which in essence compiles the respective model, compiles the simulation and finally runs the simulation through the OpenModelica platform. 
 
 Here is the instruction to run the foregoing (e.g. `SimpleSystem.mo`):
