@@ -1,6 +1,7 @@
 Welcome to the SolarTherm wiki!
 
 * [[Building SolarTherm]] - some information on building and running SolarTherm
+* [[​Running SolarTherm examples]] - examples of running simualtion and optimisation of some of SolarTherm models
 * [[OpenModelica: Hello World]] - example of running a simple stand-along model using OpenModelica
 * [[Running SolarTherm via OMEdit]] - how to use the graphical flowsheet editor and tools
 * [[Creating .mat data files for SolarTherm]]
