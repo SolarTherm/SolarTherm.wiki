@@ -22,9 +22,9 @@ This way, the optimal value of LCOE for the given range of design variables (i.e
 To run the ` SolarFuelSystem.mo` model, the `st_simulate` and `st_optimise` commands should be used as follows:
 
 ```sh	
-st_simulate SolarFuelSystem.mo –fuel
+st_simulate SolarFuelSystem.mo --fuel
 
-st_optimise -v --fuel --cost=lcof SolarFuelSystem.mo t_storage=1,24,1
+st_optimise -v --fuel --objective=lcof framework=SOO_min SolarFuelSystem.mo t_storage=1,24,1
 
 ```
 It should be noted that the current version of ` Reference_1.mo` and ` Reference_1_fluid.mo` models cannot be run through terminal at the moment, and modifications will be made soon to resolve this.
