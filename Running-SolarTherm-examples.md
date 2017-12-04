@@ -19,7 +19,7 @@ st_optimise -v SimpleSystem.mo P_name=50000,150000,100000 t_storage=1,24,1
 ```
 This way, the optimal value of LCOE for the given range of design variables (i.e. the nominal capacity of the power block (P_name) and the storage tank hours (t_storage)) can be obtained.
 
-To run the ` SolarFuelSystem.mo` model, the `st_simulate` and `st_optimise` commands should be used as follows:
+To run solar fuel models, the `--fuel` flag is required when using the `st_simulate` and `st_optimise` commands as follows:
 
 ```sh	
 st_simulate SolarFuelSystem.mo --fuel
