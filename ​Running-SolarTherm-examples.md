@@ -1,4 +1,4 @@
-****Note:**** Currently, there is a problem relating the compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved. As such, at the moment SolarTherm only works on Ubuntu 16.04.3 LTS 64 bit. In addition, users should use ` albterto-merge` branch in order to work with SolaTherm. This branch will be merged with the `master` branch soon.
+****Note:**** Currently, there is a problem relating the compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved. As such, at the moment SolarTherm only works on Ubuntu 16.04.3 LTS 64 bit. In addition, users should use `albterto-merge` branch in order to work with SolaTherm. This branch will be merged with the `master` branch soon.
 
 The following presents how to run the example models available at SolarTherm. These examples include `SimpleSystem.mo`, `FuelSystem.mo`, `TroughWagner.mo`, `SolarFuelSystem.mo` and a few others. To run these models the `st_simulate` command should be used, which in essence compiles the respective model, compiles the simulation and finally runs the simulation through the OpenModelica platform. 
 
@@ -19,7 +19,7 @@ st_optimise -v SimpleSystem.mo P_name=50000,150000,100000 t_storage=1,24,1
 ```
 This way, the optimal value of LCOE for the given range of design variables (i.e. the nominal capacity of the power block (P_name) and the storage tank hours (t_storage)) can be obtained.
 
-To run the ` SolarFuelSystem.mo` model, the `st_simulate` and `st_optimise` commands should be used as follows:
+To run the ` SolarFuelSystem.mo` model, the `--fuel` flag is required when using the `st_simulate` and `st_optimise` commands as follows:
 
 ```sh	
 st_simulate --fuel SolarFuelSystem.mo
