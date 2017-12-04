@@ -27,4 +27,6 @@ st_simulate --fuel SolarFuelSystem.mo
 st_optimise -v --fuel --objective=lcof SolarFuelSystem.mo t_storage=1,24,1
 
 ```
+In addition to optimise minimisation problems (e.g. minimising LCEO or LCOEF), our optimisation script is capable of handling maximisation (e.g. maximising annaul energy production or capacity factor) as well as multi-objective optimisation problems. To use these features, the `--framework` flag is needed to specify what optimisation framework should be (e.g. `soo_min`, `soo_max`, or `moo`, which indicate single-objective minimisation, maximisation and multi-objective optimisation frameworks respectively).
+
 It should be noted that the current version of ` Reference_1.mo` and ` Reference_1_fluid.mo` models cannot be run through terminal at the moment, and modifications will be made soon to resolve this.
