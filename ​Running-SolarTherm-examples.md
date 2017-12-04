@@ -15,7 +15,7 @@ st_simulate SimpleSystem.mo
 ```
 In order to optimise the performance of this model (i.e. minimising the levelised cost of electricity LCOE)), the ` st_optimise` command should be used as follows:
 ```sh	
-st_optimise -v --framework=soo_min SimpleSystem.mo P_name=50000,150000,100000 t_storage=1,24,1
+st_optimise -v SimpleSystem.mo P_name=50000,150000,100000 t_storage=3,15,5 
 ```
 This way, the optimal value of LCOE for the given range of design variables (i.e. the nominal capacity of the power block (P_name) and the storage tank hours (t_storage)) can be obtained.
 
@@ -24,7 +24,9 @@ To run the ` SolarFuelSystem.mo` model, the `--fuel` flag is required when using
 ```sh	
 st_simulate --fuel SolarFuelSystem.mo
 
-st_optimise -v --fuel --cost=lcof SolarFuelSystem.mo t_storage=1,24,1
+st_optimise -v --fuel --objective=lcof SolarFuelSystem.mo t_storage=1,24,1
 
 ```
+In addition to minimisation, our optimisation script is also capable of conducting maximisation as well as multi-objective optimisation. To use these features the `--framework` flag should be used to select the optimisation framework (i.e. one of soo_min, soo_max, or moo). Once the optimisation framework is set, one can use the `--objective` flag to define the optimisation objective(s). For a multi-objective optimisation problem, the `--method` flag must be `nsga2`in order to use the Non-dominated Sorting Genetic Algorithm-II (NSGA-II).
+
 It should be noted that the current version of ` Reference_1.mo` and ` Reference_1_fluid.mo` models cannot be run through terminal at the moment, and modifications will be made soon to resolve this.
