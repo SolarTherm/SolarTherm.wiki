@@ -27,6 +27,6 @@ st_simulate --fuel SolarFuelSystem.mo
 st_optimise -v --fuel --objective=lcof SolarFuelSystem.mo t_storage=1,24,1
 
 ```
-In addition to optimise minimisation problems (e.g. minimising LCEO or LCOEF), our optimisation script is capable of handling maximisation (e.g. maximising annaul energy production or capacity factor) as well as multi-objective optimisation problems. To use these features, the `--framework` flag is needed to specify what optimisation framework should be (e.g. `soo_min`, `soo_max`, or `moo`, which indicate single-objective minimisation, maximisation and multi-objective optimisation frameworks respectively).
+In addition to optimising minimisation problems (e.g. minimising LCOE or LCOF), our optimisation script is also capable of handling maximisation (e.g. maximising annaul energy production or capacity factor) as well as multi-objective optimisation problems. To use these features, the `--framework` flag is needed to specify which optimisation framework should be used (i.e. `soo_min`, `soo_max`, or `moo`, which indicate single-objective minimisation, ingle-objective maximisation and multi-objective optimisation frameworks respectively). For the multi-objective optimisation problems, the `--method` flag must be `nsga2` in roder to use the Non Sorting Genetic Algorithm II to conduct the optimisation.
 
 It should be noted that the current version of ` Reference_1.mo` and ` Reference_1_fluid.mo` models cannot be run through terminal at the moment, and modifications will be made soon to resolve this.
