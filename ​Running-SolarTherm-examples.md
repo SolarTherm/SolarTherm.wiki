@@ -15,7 +15,7 @@ st_simulate SimpleSystem.mo
 ```
 In order to optimise the performance of this model (i.e. minimising the levelised cost of electricity LCOE)), the ` st_optimise` command should be used as follows:
 ```sh	
-st_optimise -v SimpleSystem.mo P_name=50000,150000,100000 t_storage=1,24,1
+st_optimise -v --framework=soo_min SimpleSystem.mo P_name=50000,150000,100000 t_storage=1,24,1
 ```
 This way, the optimal value of LCOE for the given range of design variables (i.e. the nominal capacity of the power block (P_name) and the storage tank hours (t_storage)) can be obtained.
 
