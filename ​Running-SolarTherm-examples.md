@@ -32,6 +32,6 @@ In addition to optimising minimisation problems (e.g. minimising LCOE or LCOF), 
 st_optimise -v --objective=lcoe,epy --framework=moo --method=nsga2 SimpleSystem.mo P_name=50000,150000,100000 t_storage=3,15,5
 ```
 The following plot should appear at the end of the optimisation, showing the Pareto front of the selected objectives:
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/simplesystem-plot.png|alt=Screenshot]]
+[[https://github.com/solartherm/solartherm/blob/alberto-merge/doc/img/ParetoFront_SimpleSystem.png|alt=Screenshot]]
 
 Please note that the current version of ` Reference_1.mo` and ` Reference_1_fluid.mo` models cannot be run through terminal at the moment, and modifications will be made soon to resolve this.
