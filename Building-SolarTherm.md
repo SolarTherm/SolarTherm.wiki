@@ -17,7 +17,7 @@ Next download SolarTherm dependencies then download and build the SolarTherm cod
 ```sh
 cd ~
 sudo apt-get install git cmake python-scipy python-matplotlib python-pip
-sudo pip2 install dymat pyswarm cma, pyevolve, deap, scoop
+sudo pip2 install dymat pyswarm cma pyevolve deap scoop
 git clone https://github.com/SolarTherm/SolarTherm.git solartherm
 cd solartherm
 cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
