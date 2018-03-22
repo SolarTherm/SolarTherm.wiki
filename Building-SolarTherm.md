@@ -1,5 +1,5 @@
-# Ubuntu 16.04.3
-Note: Currently, there is a problem relating the compatibility of the OpenModelica compiler with Ubuntu 17.04 and Kubuntu 17.04, which needs to be resolved.
+# Ubuntu 16.04.4 LTS
+Note: Currently, the nightly build version of OMC (i.e. V 1.13) is used, in that we could not run SolarTherm on the stable version (i.e. V 1.12) due to facing a number of bugs.
 
 First install the OpenModelica environment (this assumes you want the 'release' branch; as of 11 Jun, this yields openmodelica 1.9.6 (`omc --version`) and omlib-modelica 3.2.1) -- I had some problems with the 'stable' branch when I tried):
 
