@@ -1,11 +1,10 @@
 # Ubuntu 16.04.4 LTS
-Note: Currently, the nightly build version of OMC (i.e. V 1.13) is used, in that we could not run SolarTherm on the stable version (i.e. V 1.12) due to facing a number of bugs.
-
-First install the OpenModelica environment (this assumes you want the 'release' branch; as of 11 Jun, this yields openmodelica 1.9.6 (`omc --version`) and omlib-modelica 3.2.1) -- I had some problems with the 'stable' branch when I tried):
+Note: Currently, A 'stable' version of OMC (i.e. '1.13.0-dev.01') is being used until the OMC V 1.13 'release' version comes out.
 
 ```sh
+for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` stable"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
 #for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
-for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` nightly"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
+#for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` nightly"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
 wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
 sudo apt update
 # sudo apt install omlib-modelica-3.2.1 # use the earlier version if you experience difficulties with 3.2.2
