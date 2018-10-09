@@ -38,7 +38,7 @@ This last command will open a window with which you can see the full year simula
 And you can keep going with other simulations. If you want to remove the <env> variables without closing your terminal, you can run
 
 ```sh
-st_deactiviate
+st_deactivate
 ```
 
 See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with [the various 'st_' scripts](http://solartherm.readthedocs.io/en/latest/usage.html).
