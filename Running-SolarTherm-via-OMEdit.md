@@ -44,3 +44,8 @@ Having set that, you can run the simluation:
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-newton-solver-6.png|alt=omedit-1]]
 
 You will then be able to browse and plot calculation results.
+
+Alternatively, you can run the `Reference_1` model via terminal by the following command:
+```sh
+st_simulate --np=0 --solver=dassl --nls=newton Reference_1.mo
+```
