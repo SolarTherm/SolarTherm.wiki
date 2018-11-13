@@ -11,8 +11,9 @@ sudo apt update
 # sudo apt install omlib-.* # other additional modelica libraries are optional
 sudo apt install openmodelica
 ```
+Note, if you have any of the OpenModelica packages already installed on your system, it is recommended that you remove them before running the steps above. If SolarTherm is build against one version of OpenModelica, and then another version of OpenModelica is later installed, SolarTherm needs to be re-built.
 
-Next download SolarTherm dependencies then download and build the SolarTherm code:
+Next, download the SolarTherm dependencies then download and build the SolarTherm code.
 
 ```sh
 cd ~
