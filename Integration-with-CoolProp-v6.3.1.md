@@ -24,20 +24,20 @@ ldconfig -n -v /usr/lib
 ```
 By the time this instructions were written, CoolProp version was v6.3.1. SolarTherm uses an external C wrapper to call the shared library by using the external function stprops.mo.
 
-To call the function stprops.mo, the following example is provided:
+To call the function stprops.mo, the following Open Modelica model is provided as an example:
 ```
-model CoolProp_example
-	import SI = Modelica.SIunits;
-	parameter String propOut = "T";
-	parameter String prop1 = "P";
-	parameter String prop2 = "H";
-	parameter String medium = "R744";
-	parameter SI.Pressure p = 101325;
-	parameter SI.SpecificEnthalpy h = 505000;
+**model** CoolProp_example
+	**import** SI = Modelica.SIunits;
+	**parameter** String propOut = "T";
+	**parameter** String prop1 = "P";
+	**parameter** String prop2 = "H";
+	**parameter** String medium = "R744";
+	**parameter** SI.Pressure p = 101325;
+	**parameter** SI.SpecificEnthalpy h = 505000;
 
 	SI.Temperature T(start=298.15);
 
-equation
+**equation**
 	T = SolarTherm.Utilities.CoolProp.stprops(propOut, prop1, p + time, prop2, h + 1e4*time, medium);
-end CoolProp_example;
+**end** CoolProp_example;
 ```
