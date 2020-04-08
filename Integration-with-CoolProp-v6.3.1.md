@@ -21,3 +21,4 @@ sudo ln -sf libCoolProp.so libCoolProp.so.6
 sudo ln -sf libCoolProp.so.6 libCoolProp.so.6.3.1dev
 # Install the library
 ldconfig -n -v /usr/lib
+```
