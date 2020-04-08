@@ -22,7 +22,7 @@ sudo ln -sf libCoolProp.so.6 libCoolProp.so.6.3.1dev
 # Install the library
 ldconfig -n -v /usr/lib
 ```
-By the time this instructions were written, CoolProp version was v6.3.1. SolarTherm uses an external C wrapper to call the shared library by using the external function ``stprops.mo``. ``stprops.mo`` maintains the structure of the high-level interface function ``PropsSI`` from CoolProp, therefore all properties and fluids keywords can be found at http://www.coolprop.org/coolprop/HighLevelAPI.html
+By the time this instructions were written, CoolProp version was v6.3.1. SolarTherm uses an external C wrapper to call the shared library by using the external function ``stprops.mo``, which maintains the structure of the high-level interface function ``PropsSI`` from CoolProp, therefore all properties and fluids keywords can be found at http://www.coolprop.org/coolprop/HighLevelAPI.html
 
 To call the function stprops.mo, the following model is provided as an example:
 ```
