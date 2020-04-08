@@ -25,7 +25,7 @@ ldconfig -n -v /usr/lib
 By the time this instructions were written, CoolProp version was v6.3.1. SolarTherm uses an external C wrapper to call the shared library by using the external function ``stprops.mo``, which maintains the structure of the high-level interface function ``PropsSI`` from CoolProp, therefore all properties and fluids keywords can be found at http://www.coolprop.org/coolprop/HighLevelAPI.html
 
 To call the function stprops.mo, the following model is provided as an example:
-```
+```modelica
 model CoolProp_example
 	import SI = Modelica.SIunits;
 	parameter String propOut = "T"; //Property output
