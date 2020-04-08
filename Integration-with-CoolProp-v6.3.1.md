@@ -41,3 +41,4 @@ equation
 	T = SolarTherm.Utilities.CoolProp.stprops(propOut, prop1, p + time, prop2, h + 1e4*time, medium);
 end CoolProp_example;
 ```
+By running this mode, the expected output in OMEdit should be the following:
