@@ -22,3 +22,4 @@ sudo ln -sf libCoolProp.so.6 libCoolProp.so.6.3.1dev
 # Install the library
 ldconfig -n -v /usr/lib
 ```
+By the time this instructions were written, CoolProp version was v6.3.1. SolarTherm uses an external C wrapper to call the shared library by using the external function stprops.mo.
