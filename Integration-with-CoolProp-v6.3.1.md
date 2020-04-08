@@ -1,5 +1,5 @@
 # Ubuntu 16.04.6 LTS
-Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out.
+Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out. The following instructions were adapted from CoolProp's URL: http://www.coolprop.org/coolprop/wrappers/SharedLibrary/index.html#shared-library
 
 ```sh
 cd ~
