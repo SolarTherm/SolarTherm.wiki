@@ -1,5 +1,5 @@
-# Ubuntu 16.04.4 LTS
-Note: currently we are using the `stable` version of OpenModelica (i.e. '1.13.0-dev.01') until the version 1.13 `release` comes out.
+# Ubuntu 16.04.6 LTS
+Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out.
 
 ```sh
 for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` stable"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
