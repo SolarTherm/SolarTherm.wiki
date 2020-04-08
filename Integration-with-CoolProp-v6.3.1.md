@@ -42,3 +42,5 @@ equation
 end CoolProp_example;
 ```
 By running this mode, the expected output in OMEdit should be the following:
+
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/stprops_example.png|alt=Screenshot]]
