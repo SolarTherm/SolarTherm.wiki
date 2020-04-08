@@ -1,6 +1,6 @@
-SolarTherm is based on OpenModelica, so it's good to know how OpenModelica can be used in a 'bare bones' sense, in the same way that SolarTherm itself uses it. Currently, this example assumes you are using Linux; you can see our instructions for setting up OpenModelica over on [[Building SolarTherm]] (you only need to follow the steps up to 'sudo pip2 install dymat pyswarm cma', the rest relates to SolarTherm rather than just OpenModelica).
+SolarTherm is based on OpenModelica, so it's good to know how OpenModelica can be used in a 'bare bones' sense, in the same way, that SolarTherm itself uses it. Currently, this example assumes you are using Linux; you can see our instructions for setting up OpenModelica over on [[Building SolarTherm]] (you only need to follow the steps up to 'sudo pip2 install dymat pyswarm cma', the rest relates to SolarTherm rather than just OpenModelica).
 
-Here is an example of how to create and run a simple OpenModelica model, just like a 'hello world' program in other langauges, but with a trivial dynamic equation instead of a trivial message...
+Here is an example of how to create and run a simple OpenModelica model, just like a 'hello world' program in other languages, but with a trivial dynamic equation instead of a trivial message...
 
 ```modelica
 model Hello "trivial example"
