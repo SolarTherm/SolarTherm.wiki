@@ -1,5 +1,7 @@
 # Ubuntu 16.04.6 LTS
-Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out. The following instructions were adapted from CoolProp's URL: http://www.coolprop.org/coolprop/wrappers/SharedLibrary/index.html#shared-library
+Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out. The following instructions were adapted from CoolProp's URL: http://www.coolprop.org/coolprop/wrappers/SharedLibrary/index.html#shared-library. 
+
+To install CoolProp, you need to check the and install the prerequisites listed in http://www.coolprop.org/coolprop/wrappers/index.html#wrapper-common-prereqs
 
 ```sh
 cd ~
