@@ -6,4 +6,4 @@ Welcome to the SolarTherm wiki!
 * [[Running SolarTherm via OMEdit]] - how to use the graphical flowsheet editor and tools
 * [[Creating .mat data files for SolarTherm]]
 * [[Automated testing of SolarTherm code]]
-* [[Integration with CoolProp v6.3.1]]
+* [[Integration with CoolProp]]
