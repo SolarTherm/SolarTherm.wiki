@@ -1,7 +1,15 @@
 # Ubuntu 16.04.6 LTS
-Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out. The following instructions were adapted from CoolProp's URL: http://www.coolprop.org/coolprop/wrappers/SharedLibrary/index.html#shared-library. 
+Note: currently we are using the `stable` version of OpenModelica (i.e. '1.14.0-dev.01') until the version 1.14 `release` comes out. 
 
-To install CoolProp, you need to check the and install the prerequisites listed in http://www.coolprop.org/coolprop/wrappers/index.html#wrapper-common-prereqs
+The compilation of one of the wrappers requires a few common prerequisites, described here http://www.coolprop.org/coolprop/wrappers/index.html#wrapper-common-prereqs. They are:
+
+* git (to interface with the CoolProp repository at https://github.com/CoolProp/CoolProp)
+* python (to generate the header files and convert them to binary file)
+* CMake (platform-independent software to generate makefiles)
+* C++ compiler
+* 7-zip
+
+The following instructions were adapted from CoolProp's URL: http://www.coolprop.org/coolprop/wrappers/SharedLibrary/index.html#shared-library. 
 
 ```sh
 cd ~
