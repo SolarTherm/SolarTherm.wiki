@@ -57,12 +57,12 @@ To run SolarTherm on Windows, the following steps should be followed:
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/vscode-remote-command-palette.png|alt=Screenshot]]
 
-* The Remote-WSL extension splits VS Code into a “client-server” architecture, with the client (the user interface) running on your Windows machine and the server (your code, Git, plugins, etc) running remotely.
+* The Remote-WSL extension splits VS Code into a **client-server** architecture, with the **client** (the user interface) running on your Windows machine and the **server** (your code, Git, plugins, etc) running remotely.
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-11.PNG|alt=Screenshot]]
 
-* From the **Terminal** menu click on **New Terminal** to open a Terminal window in Visual Studio Code.
+* From the **Terminal** menu click on **New Terminal** to open a Terminal window in Visual Studio Code. Launch Xming if it is not running already.
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-12.PNG|alt=Screenshot]]
 
-* From this point follow the steps from . Launch Xming if it is not running already.
+* From this point follow the steps from the page [Building SolarTherm](https://github.com/SolarTherm/SolarTherm/wiki/Building-SolarTherm) to install OpenModelica and SolarTherm in the **server**.
