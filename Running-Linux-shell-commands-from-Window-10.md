@@ -26,7 +26,6 @@ Step 2 - Download and Install a Linux Distribution from Windows store
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-01.PNG|alt=Screenshot]]
 
-* If you are not signed to a Microsoft account you will be prompted to sign in. This is optional. To use the app on the device alone, click No, thanks.
 * Wait until Ubuntu is downloaded.
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-02.PNG|alt=Screenshot]]
