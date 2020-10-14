@@ -33,7 +33,6 @@ Step 2 - Download and Install a Linux Distribution from Windows store
 
 * When the installation is complete. Click on **Launch**. Linux installation will start.
 
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-03.PNG|alt=Screenshot]]
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-04.PNG|alt=Screenshot]]
 * When prompted, type a username. Then press enter.
 
