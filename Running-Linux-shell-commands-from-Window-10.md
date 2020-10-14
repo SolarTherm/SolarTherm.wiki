@@ -16,4 +16,8 @@ Step 2 - Download and Install a Linux Distribution from Windows store
 * Wait until Ubuntu is downloaded.
 * When the installation is complete. Click on **Launch**. Linux installation will start.
 * When prompted, type a username. Then press enter.
-* At the password prompt, type a password for the previous user and press enter. Then retype the password and press enter again. Your installation is ready to go!
+* At the password prompt, type a password for the previous user and press enter. Then retype the password and press enter again.
+
+Step 3 - Download and install Visual Studio Code
+
+Step 4 - Download and install Xming
