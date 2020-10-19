@@ -43,6 +43,6 @@ To run SolarTherm on Windows, the following steps should be followed:
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/xming-08.PNG|alt=Screenshot]]
 
 ## Step 4 - Running Linux shell commands on Window 10
-* Press the Windows icon, type `Xming` and click on the Xming icon. Allow the access through the firewall if necessary.
-* Press the Windows icon and type `Ubuntu`. A new prompt window will pop-up.
+* Press the Windows icon, type `Xming` and click on the `Xming` icon. Allow the access through the firewall if necessary.
+* Press the Windows icon, type `Ubuntu` and click on the `Ubuntu 18.04 LTS` icon. A new prompt window will pop-up.
 * On the terminal window, you can type the commands to install [OpenModelica and SolarTherm](https://github.com/SolarTherm/SolarTherm/wiki/Building-SolarTherm)
