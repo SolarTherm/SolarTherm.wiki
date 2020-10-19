@@ -30,7 +30,7 @@ To run SolarTherm on Windows, the following steps should be followed:
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-06.PNG|alt=Screenshot]]
 
-* Type `Exit` to close the prompt window.
+* Type `exit` to close the prompt window.
 
 ## Step 3 - Download and install Xming
 * Download Xming from https://sourceforge.net/projects/xming/
@@ -42,7 +42,9 @@ To run SolarTherm on Windows, the following steps should be followed:
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/xming-08.PNG|alt=Screenshot]]
 
-## Step 4 - Download and set-up Visual Studio Code
+* If Xming is not running, press the Windows Icon and then type `Xming` and click on the Xming icon.
+
+## Step 4 - Download and set-up Visual Studio Code (Optional)
 * Download Visual Studio Code from https://code.visualstudio.com/ 
 * Run the installer and follow the steps. When the installation is complete, click on Finish.
 
