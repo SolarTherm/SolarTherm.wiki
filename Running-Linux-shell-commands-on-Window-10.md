@@ -30,6 +30,7 @@ To run SolarTherm on Windows, the following steps should be followed:
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/ubuntu-06.PNG|alt=Screenshot]]
 
+* Type `Exit` to close the prompt window.
 
 ## Step 3 - Download and install Xming
 * Download Xming from https://sourceforge.net/projects/xming/
