@@ -31,12 +31,21 @@ In your MinGW 64-bit command window:
 Once the above steps are completed, the steps follow the same as for the Linux instructions:
 
     $ cd ~
-    $ mkdir solartherm
+    $ git clone https://github.com/solartherm/solartherm.git solartherm
     $ cd solartherm
-    $ git clone https://github.com/SolarTherm/SolarTherm.git .
     $ cmake -DCMAKE_INSTALL_PREFIX=$HOME/.local -G 'MSYS Makefiles'
     $ make
     $ make -j4 install
+
+## Install a text editor
+
+If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++, and an extra step which is required to give you 'syntax highlighting' of Modelica files:
+
+1. Download the latest 64-bit installer for Notepad++. As of writing, it was [npp.7.9.Installer.x64.exe](https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v7.9/npp.7.9.Installer.x64.exe).
+2. Open Notepad++ and check that it works!
+3. Open (Modelica.xml)[https://is.gd/WZn3N5] in your browser, then copy and paste the text into Notepad++.
+4. Save the file as `Modelica.xml` in the directory `%APPDATA%/Notepad++/userDefinedLangs` then restart Notepad++.
+5. To test this, open the file `c:\msys64\home\yourname\solartherm\examples\SimpleSystem.mo` and it should come up in colourful text, not black and white. You may have to choose 'Modelica' from the Language menu.
 
 ## Run SolarTherm models
     $ cd ~/solartherm/examples
