@@ -5,13 +5,13 @@
 
    - To update system
 
-       $ pacman -Syu
-       $ pacman -Su
+         $ pacman -Syu
+         $ pacman -Su
 
-   - To install the required MSYS2 and Python packages that OpenModelica needs:
+   - To install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window by right-clicking and selecting 'Paste')
 
-       $ pacman -S git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,cmake,extra-cmake-modules,hdf5,python3,python-pip,python-numpy,python-scipy,python-matplotlib}
-       $ /mingw64/bin/python -m pip install solsticepy DyMat
+         $ pacman -S git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,cmake,extra-cmake-modules,hdf5,python3,python-pip,python-numpy,python-scipy,python-matplotlib}
+         $ /mingw64/bin/python -m pip install solsticepy DyMat
 
 ## Download OMC_and_MSL .tar and unzip the folder
 
