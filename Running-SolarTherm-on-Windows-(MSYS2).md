@@ -4,9 +4,12 @@
 2. Start the MSYS2 MinGW 64-bit command-line from the Start menu, and then type the commands as shown below.
 
    - To update system
+
        $ pacman -Syu
        $ pacman -Su
+
    - To install the required MSYS2 and Python packages that OpenModelica needs:
+
        $ pacman -S git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,cmake,extra-cmake-modules,hdf5,python3,python-pip,python-numpy,python-scipy,python-matplotlib}
        $ /mingw64/bin/python -m pip install solsticepy DyMat
 
