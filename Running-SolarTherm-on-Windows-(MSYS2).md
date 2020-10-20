@@ -42,7 +42,16 @@ Once the above steps are completed, the steps follow the same as for the Linux i
     $ . ../src/env/st_local_env
     $ st_simulate SimpleSystem.mo
 
+There will be various output from the above command, but near to the end, you should see the following calculated results:
+
+    index,epy (MWh/year),lcoe ($/MWh),capf (%),srev ($)
+    0, 352.558326091, 96.4900803985, 40.246384257, 16518.5840944
+
+which indicates a calculated levelised cost of energy (LCOE) of 96.49 USD/MWh.
+
 ## Install a text editor
+
+Now that you have SolarTherm up and running, you will want to view and edit some model files. 
 
 If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++, and an extra step which is required to give you 'syntax highlighting' of Modelica files:
 
