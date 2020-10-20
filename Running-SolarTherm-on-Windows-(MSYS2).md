@@ -42,7 +42,7 @@ Once the above steps are completed, the steps follow the same as for the Linux i
     $ . ../src/env/st_local_env
     $ st_simulate SimpleSystem.mo
 
-There will be various output from the above command, but near to the end, you should see the following calculated results:
+There will be various output from the above command, but near to the end, you should see the following calculated results (as of the version of Oct 2020):
 
     index,epy (MWh/year),lcoe ($/MWh),capf (%),srev ($)
     0, 352.558326091, 96.4900803985, 40.246384257, 16518.5840944
