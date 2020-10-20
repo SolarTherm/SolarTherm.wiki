@@ -5,8 +5,8 @@
 
    - To update system
 
-    $ pacman -Syu
-    $ pacman -Su
+       $ pacman -Syu
+       $ pacman -Su
 
    - To install the required MSYS2 and Python packages that OpenModelica needs:
 
