@@ -23,8 +23,8 @@ In your MinGW 64-bit command window:
 
     $ cd ~
     $ mkdir ~/.local
-    $ wget xxxxxx
-    $ tar zxvf xxxxxx ~/.local
+    $ wget https://cloudstor.aarnet.edu.au/plus/s/BktvwWvCdgboDY6/download
+    $ tar -C ~/.local -xvf download
 
 ## Install SolarTherm
 
@@ -32,8 +32,8 @@ Once the above steps are completed, the steps follow the same as for the Linux i
 
     $ cd ~
     $ git clone https://github.com/solartherm/solartherm.git solartherm
-    $ git checkout solartherm-python3
     $ cd solartherm
+    $ git checkout solartherm-python3
     $ cmake -DCMAKE_INSTALL_PREFIX=$HOME/.local -G 'MSYS Makefiles'
     $ make
     $ make -j4 install
