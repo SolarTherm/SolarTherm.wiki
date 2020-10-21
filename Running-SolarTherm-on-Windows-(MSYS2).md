@@ -63,7 +63,7 @@ which indicates a calculated levelised cost of energy (LCOE) of 96.49 USD/MWh.
 
 Now that you have SolarTherm up and running, you will want to view and edit some model files. 
 
-If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++, and an extra step which is required to give you 'syntax highlighting' of Modelica files:
+If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++, and an extra step which is required to give you syntax highlighting of Modelica files:
 
 1. Download the latest 64-bit installer for Notepad++. As of writing, it was [npp.7.9.Installer.x64.exe](https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v7.9/npp.7.9.Installer.x64.exe).
 2. Open Notepad++ and check that it works!
