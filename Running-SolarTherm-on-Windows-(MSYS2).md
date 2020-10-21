@@ -10,6 +10,16 @@ MSYS2 is a light-weight Linux-like environment that runs natively within Windows
          $ pacman -Syu
          $ pacman -Su
 
+   - To make the installation process move faster, you should generate the group and passwd files on the host by the following commands
+
+         $ mkpasswd -l -c > /etc/passwd
+         $ mkgroup -l -c > /etc/group
+
+     Then, open /etc/nsswitch.conf, and change
+
+         >> passwd: files #db
+         >> group: files #db
+
    - To install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window by right-clicking and selecting 'Paste')
 
          $ pacman -S git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,cmake,extra-cmake-modules,hdf5,python3,python-pip,python-numpy,python-scipy,python-matplotlib}
