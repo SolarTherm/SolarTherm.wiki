@@ -23,8 +23,7 @@ In your MinGW 64-bit command window:
 
     $ cd ~
     $ mkdir ~/.local
-    $ wget https://cloudstor.aarnet.edu.au/plus/s/BktvwWvCdgboDY6/download
-    $ tar -C ~/.local -xvf download
+    $ tar zxv -C ~/.local < <(wget "https://cloudstor.aarnet.edu.au/plus/s/BktvwWvCdgboDY6/download" -q -O-)
 
 ## Install SolarTherm
 
