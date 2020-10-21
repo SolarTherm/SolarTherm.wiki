@@ -25,7 +25,7 @@ MSYS2 is a light-weight Linux-like environment that runs natively within Windows
          $ pacman -S git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,cmake,extra-cmake-modules,hdf5,python3,python-pip,python-numpy,python-scipy,python-matplotlib}
          $ /mingw64/bin/python -m pip install solsticepy DyMat openpyxl
 
-## Download OMC_and_MSL .tar and unzip the folder
+## Download and unzip OpenModelica compiler and libraries
 
 We have prepared a tarball containing the OpenModelica compiler as well as the core set of Modelica libraries, which up to now are not available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach.
 
