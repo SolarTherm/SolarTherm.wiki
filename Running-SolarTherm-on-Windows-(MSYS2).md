@@ -46,7 +46,6 @@ Once the above steps are completed, the steps follow the same as for the Linux i
     $ make
     $ make -j4 install
 
-(Note: we are currently merging the 'solartherm-python3' code into our master branch; the `checkout` step will hopefully go away soon)
 
 ## Run SolarTherm models
     $ cd ~/solartherm/examples
