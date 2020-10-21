@@ -27,7 +27,7 @@ MSYS2 is a light-weight Linux-like environment that runs natively within Windows
 
 ## Download and unzip OpenModelica compiler and libraries
 
-We have prepared a tarball containing the OpenModelica compiler as well as the core set of Modelica libraries, which up to now are not available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach.
+We have prepared a tarball containing the OpenModelica compiler as well as the core set of Modelica libraries, which up to now are not available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach, but (see here)[https://openmodelica.org/download/download-windows].
 
 In your MinGW 64-bit command window:
 
