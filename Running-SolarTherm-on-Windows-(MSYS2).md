@@ -15,7 +15,7 @@ MSYS2 is a light-weight Linux-like environment that runs natively within Windows
          $ mkpasswd -l -c > /etc/passwd
          $ mkgroup -l -c > /etc/group
 
-     Then, open /etc/nsswitch.conf, and change
+     Then, open /etc/nsswitch.conf in the directory of the MSYS2 package that you installed (e.g. C:\msys64\etc\nsswitch.conf), and change
 
          >> passwd: files #db
          >> group: files #db
