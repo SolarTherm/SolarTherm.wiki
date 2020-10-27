@@ -44,7 +44,7 @@ Once the above steps are completed, the steps follow the same as for the Linux i
     $ cd solartherm
     $ cmake -DCMAKE_INSTALL_PREFIX=$HOME/.local -G 'MSYS Makefiles' .
     $ make
-    $ make -j4 install
+    $ make install
 
 
 ## Run SolarTherm models
