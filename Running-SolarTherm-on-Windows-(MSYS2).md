@@ -1,6 +1,6 @@
 ## MSYS2
 
-MSYS2 is a light-weight Linux-like environment that runs natively within Windows. For SolarTherm, we use MSYS2 as a command-line for running simulations and checking the results.
+MSYS2 is a light-weight Linux-like environment that runs natively within Windows. Installing it will require downloading of about 250 MB, and about 2 GB of free disk space. For SolarTherm, we use MSYS2 as a command-line for running simulations and checking the results.
 
 1. Install MSYS2 in Windows: https://www.msys2.org/#installation
 2. Start the MSYS2 MinGW 64-bit command-line from the Start menu, and then type the commands as shown below (without the '$' prompt!)
