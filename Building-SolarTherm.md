@@ -9,8 +9,7 @@ wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key ad
 sudo apt update
 # sudo apt install omlib-modelica-3.2.1 # use the earlier version if you experience difficulties with 3.2.2 or 3.2.3
 # sudo apt install omlib-.* # other additional modelica libraries are optional
-sudo apt install omlib-modelica-3.2.3
-sudo apt install openmodelica
+sudo apt install openmodelica omlib-modelica-3.2.3
 ```
 Note, if you have any of the OpenModelica packages already installed on your system, it is recommended that you remove them before running the steps above. If SolarTherm is build against one version of OpenModelica, and then another version of OpenModelica is later installed, SolarTherm needs to be re-built.
 
