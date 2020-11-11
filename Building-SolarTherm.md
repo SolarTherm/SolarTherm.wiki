@@ -1,5 +1,6 @@
 # Ubuntu 18.04.5 LTS
 
+Open a terminal window and type the following:
 ```sh
 # install openmodelica:
 for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
