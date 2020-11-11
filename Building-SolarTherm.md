@@ -1,3 +1,39 @@
+# Ubuntu 18.04.5 LTS
+
+```sh
+# install openmodelica:
+for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
+wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
+sudo apt update
+sudo apt install openmodelica omlib-modelica-3.2.2
+# install solartherm dependencies:
+sudo apt-get install git cmake python-scipy python-matplotlib python-pip
+sudo pip2 install dymat pyswarm cma pyevolve deap scoop
+# install solartherm:
+git clone https://github.com/SolarTherm/SolarTherm.git solartherm
+cd solartherm
+cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_CMAKE_PREFIX=0 && make -j4 install
+```
+
+Everything is installed then in `~/.local` (the hidden folder '.local' within your home directory '`~`' -- use `ls -la ~` to see it)
+
+To set up the environment variables so that you can run SolarTherm scripts, use `source ~/solartherm/env/st_local_env`. Having done that, you should be able to run:
+
+```sh
+cd ~/solartherm/examples
+st_simulate SimpleSystem.mo
+```
+
+The key lines of output to check are (there will be other warnings and output, too):
+```
+index,epy (MWh/year),lcoe ($/MWh),capf (%),srev ($)
+0,352.558326091,96.4900803985,40.246384257,16518.5840944
+```
+And you can make a plot of a few variables from the output file as follows (see below for expected output):
+```sh
+st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
+```
+
 # Ubuntu 16.04.6 LTS
 Note: currently we are using the `release` version of OpenModelica (i.e. '1.14.2').
 
