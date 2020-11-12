@@ -19,7 +19,7 @@ cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 instal
 
 Everything is installed then in `~/.local` (the hidden folder `.local` within your home directory `~` -- use `ls -la ~` to see it)
 
-To set up the environment variables so that you can run SolarTherm scripts, use `source ~/solartherm/env/st_local_env`. Having done that, you should be able to run:
+To set up the environment variables so that you can run SolarTherm scripts, use `source ~/solartherm/src/env/st_local_env`. Having done that, you should be able to run:
 
 ```sh
 cd ~/solartherm/examples
