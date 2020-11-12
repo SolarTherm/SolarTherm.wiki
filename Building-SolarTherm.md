@@ -14,7 +14,7 @@ sudo pip2 install dymat pyswarm cma pyevolve deap scoop
 # install solartherm:
 git clone https://github.com/SolarTherm/SolarTherm.git solartherm
 cd solartherm
-cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_CMAKE_PREFIX=0 && make -j4 install
+cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 install
 ```
 
 Everything is installed then in `~/.local` (the hidden folder `.local` within your home directory `~` -- use `ls -la ~` to see it)
