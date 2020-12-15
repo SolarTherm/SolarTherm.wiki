@@ -1,3 +1,25 @@
+At this point, the recommended Linux distribution for using SolarTherm is Ubuntu 18.04. We are working to check Ubuntu 20.04 support.
+
+# Ubuntu 2.04.1 LTS
+
+*In progress*
+
+```sh
+for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
+wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
+sudo apt update
+sudo apt install openmodelica omlib-modelica-3.2.2
+# install solartherm dependencies:
+sudo apt-get install git cmake python3-scipy python3-matplotlib python3-pip
+sudo pip3 install dymat pyswarm cma deap scoop
+cd ~
+git clone https://github.com/SolarTherm/SolarTherm.git solartherm
+cd ~/solartherm
+cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 install
+```
+
+Current issue: Python module installation does not complete.
+
 # Ubuntu 18.04.5 LTS
 
 Open a terminal window and type the following. You will need 'root' privileges on the machine to be able to install the necessary packages.
