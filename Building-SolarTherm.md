@@ -25,7 +25,7 @@ Current issue: Python module installation does not complete. A manual tweak is n
 find_program(PYTHON "python3")
 ```
 
-After making this change, the final step completes successfully.
+After making this change, the final step completes successfully. The example problem using `SimpleSystem.mo` (details below) then works as intended. *HOWEVER*, there are still components of SolarTherm that currently depend on embedding Python2 functionality, which still need to be migrated before all aspects of SolarTherm can be used with Python3.
 
 # Ubuntu 18.04.5 LTS
 
