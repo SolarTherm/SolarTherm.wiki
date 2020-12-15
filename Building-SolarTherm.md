@@ -1,8 +1,8 @@
 At this point, the recommended Linux distribution for using SolarTherm is Ubuntu 18.04. We are working to check Ubuntu 20.04 support.
 
-# Ubuntu 2.04.1 LTS
+# Ubuntu 20.04.1 LTS
 
-*In progress*
+*In progress*. Ubuntu 20.04 makes use of Python3, so our instructions now make use of Python3 for the SolarTherm Python wrapper scripts.
 
 ```sh
 for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
@@ -18,7 +18,14 @@ cd ~/solartherm
 cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 install
 ```
 
-Current issue: Python module installation does not complete.
+Current issue: Python module installation does not complete. A manual tweak is needed. In src/python/CMakeLists.txt, make the following change:
+
+```sh
+#find_program(PYTHON "python")
+find_program(PYTHON "python3")
+```
+
+After making this change, the final step completes successfully.
 
 # Ubuntu 18.04.5 LTS
 
