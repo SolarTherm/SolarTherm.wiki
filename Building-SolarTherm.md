@@ -18,7 +18,7 @@ cd ~/solartherm
 cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 install
 ```
 
-Current issue: Python module installation does not complete. A manual tweak is needed. In src/python/CMakeLists.txt, make the following change:
+Current issue: Python module installation does not complete. A manual tweak is needed. In `src/python/CMakeLists.txt`, make the following change:
 
 ```sh
 #find_program(PYTHON "python")
