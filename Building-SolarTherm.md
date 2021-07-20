@@ -5,7 +5,7 @@ At this point, the recommended Linux distribution for using SolarTherm is Ubuntu
 *In progress*. Ubuntu 20.04 makes use of Python3, so our instructions now make use of Python3 for the SolarTherm Python wrapper scripts.
 
 ```sh
-for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
+for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
 wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
 sudo apt update
 sudo apt install openmodelica omlib-modelica-3.2.2
