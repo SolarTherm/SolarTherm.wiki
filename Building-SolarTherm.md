@@ -1,5 +1,7 @@
 At this point, the recommended Linux distribution for using SolarTherm is Ubuntu 18.04. We are working to check Ubuntu 20.04 support.
 
+**Outdated -- our latest work in the 'master-m' branch has switched to the use of SCons for our build process, and works correctly now on both Linux (Ubuntu 18.04 and 20.04) and Windows (MSYS2). See the `.github/workflows/main.yml` and `.github/workflows/msys2.yml` files for some initial clues about this new process. We will be updating this documentation shortly.**
+
 # Ubuntu 20.04.1 LTS
 
 *In progress*. Ubuntu 20.04 makes use of Python3, so our instructions now make use of Python3 for the SolarTherm Python wrapper scripts.
