@@ -1,3 +1,5 @@
+**Outdated -- we are in the process of migrating to the Github Actions platform -- currently in the 'master-m' branch of our code, which will shortly be merged to the master branch.**
+
 We use the [Travis](https://travis-ci.org/) framework ([docs](https://docs.travis-ci.com/)), for automated testing of the SolarTherm code. The Travis configuration is set up in `.travis.yml`, which specifies the steps to set up OpenModelica, Python 2.7 etc. on a Ubuntu 12.04 virtual machine ('precise' -- we want to  update this to 16.04 ASAP), then to compile and install our SolarTherm code and finally to test it.
 
 The Travis configuration `.travis.yml` specifies `ctest -V` as the command that actually runs all the test cases, once everything is built/installed (read more about [testing with CTest](https://cmake.org/Wiki/CMake/Testing_With_CTest))
