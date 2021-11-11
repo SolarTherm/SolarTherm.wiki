@@ -22,7 +22,7 @@ MSYS2 is a light-weight Linux-like environment that runs natively within Windows
 
    - To install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window by right-clicking and selecting 'Paste'). Please note that the `pacman` command will ask you to confirm that you want all of the member packages of the 'toolchain' (you do want them) and then to confirm that you want to install a total of (currently) 172 dependency packages (yes, you do!):
 
-         $ pacman -S --needed git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,hdf5,pkgconfig,python,python-pip,python-wheel,python-numpy,python-scipy,python-matplotlib,glpk,msmpi}
+         $ pacman -S --needed git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,hdf5,python,python-pip,python-wheel,python-numpy,python-scipy,python-matplotlib,glpk,msmpi}
          $ /mingw64/bin/python -m pip install scons DyMat pyswarm cma deap scoop solsticepy openpyxl colorama pytest
 
 ## Download and unzip OpenModelica compiler and libraries
