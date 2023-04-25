@@ -1,4 +1,4 @@
-An attempt at building OpenModelica on MSYS2, maximising reuse of provided packages, and without OMDev, such that we can build and test in Github Actions. See also the [official instructions(https://github.com/OpenModelica/OpenModelica/blob/master/OMCompiler/README.Windows.md).
+An attempt at building OpenModelica on MSYS2, maximising reuse of provided packages, and without OMDev, such that we can build and test in Github Actions. See also the [official instructions](https://github.com/OpenModelica/OpenModelica/blob/master/OMCompiler/README.Windows.md). See also [these additional instructions](https://github.com/OpenModelica/OpenModelica/issues/9509#issuecomment-1282205766).
 
 ## Install MSYS2
 
