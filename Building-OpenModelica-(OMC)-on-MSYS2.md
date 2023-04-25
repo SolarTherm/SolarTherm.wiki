@@ -34,9 +34,27 @@ make -j4 omc
 Note that these instructions currently result in 'success' from the build, but nothing has been installed yet. Running
 
 ```
-make install_omc
+cmake --install . --component omc
 ```
 
-Seems to do something, but not what I expect. 
+Seems to work. Testing it currently.
+
+One immediately obvious thing is that the following script:
+
+```modelica
+installPackage(Modelica,"3.2.3")
+```
+
+gives output as follows:
+
+```
+$ omc myscript.mos
+We could not find some needed MINGW paths in $OPENMODELICAHOME or $OMDEV. Searched for paths:
+        C:/msys64/ucrt64\tools\msys\mingw64\bin [not found]
+        C:/msys64/ucrt64\tools\msys\mingw64\lib\gcc\x86_64-w64-mingw32\12.2.0 [not found]
+true
+```
+
+So it appears to work, but it gives an error message that makes testing for success problematic/unreliable.
 
 Note that the above steps are without `OMDev`, and also without installing Java.
