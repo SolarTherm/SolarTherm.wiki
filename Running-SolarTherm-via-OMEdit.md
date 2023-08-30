@@ -1,12 +1,16 @@
-The `master` branch of SolarTherm now works well with the OpenModelica tool `OMEdit`, a GUI-based tool for running Modelica simulations. There is not yet support for running financial calculations with OMEdit (those are so far implemented in Python in the 'master' branch of our code), but a full annual performance simulation is possible.
+SolarTherm is working well with the OpenModelica tool `OMEdit`, a GUI-based tool for running Modelica simulations. There is not support for running financial calculations with OMEdit (those are so far implemented in Python as the `st` tools, see details [here](https://solartherm.readthedocs.io/en/latest/usage.html)), but a full annual performance simulation is possible.
 
-Firstly you need to get the `master` branch code. It is suggested that you use the instructions for [[Building SolarTherm]], and then checkout the 'master' branch by
+It is suggested that you use the instructions for [[Building SolarTherm]] on Linux or [[Running SolarTherm on Windows (MSYS2)]] to get OMEdit. On Ubuntu systems, after the installation steps, OMEdit can be found by the Ubuntu system menu. On Windows systems, OMEdit is available after the installation of `OMEdit`.
+
+Firstly you need to get the latest SolarTherm package by 
 
 ```sh
+cd ~
+git clone https://github.com/SolarTherm/SolarTherm.git solartherm
 cd ~/solartherm
-git checkout master
 ```
-Then, using the Ubuntu menu, search for OMEdit and run it. When the GUI appears (it takes ~1 min to load all its source files each time you launch), then select to open the SolarTherm 'package.mo' file (`~/solartherm/SolarTherm/package.mo`)
+
+Then, open OMEdit and run it. When the GUI appears, select to open the SolarTherm 'package.mo' file (`~/solartherm/SolarTherm/package.mo`)
 
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-1.png|alt=omedit-1]]
 
@@ -24,7 +28,7 @@ Now, in the SolarTherm item in the left panel, open Examples→Solar Tower→Sys
 
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-6.png|alt=omedit-1]]
 
-The model file should open. You can click the little 'connections' icon above the source pane in order to view the model diagram:
+The model file should open. You can click the little 'connections' icon above the source panel in order to view the model diagram:
 
 [[https://github.com/SolarTherm/SolarTherm/blob/master/doc/img/omedit-flowsheet.png|alt=omedit-1]]
 
