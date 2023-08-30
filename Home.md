@@ -1,6 +1,6 @@
 Welcome to the SolarTherm wiki!
 
-* [[Building SolarTherm]] - some information on building and running SolarTherm
+* [[Building SolarTherm on Ubuntu]] - instruction on building and running SolarTherm on Ubuntu
 * [[Running SolarTherm on Windows (MSYS2)]] - this is the recommended way of running SolarTherm on Windows 10 or Windows 7.
 * [[Running SolarTherm on Windows (using WSL)]] - set-up Windows Subsystem for Linux on Windows 10 and run SolarTherm using Linux bash commands.
 * [[Running SolarTherm via OMEdit]] - how to use the graphical flowsheet editor and tools
