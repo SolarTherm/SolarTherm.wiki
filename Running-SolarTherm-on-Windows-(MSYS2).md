@@ -2,9 +2,9 @@ There are two recommend ways to run SolarTherm models on a Windows system:
 
 1. via OMEdit
 
-    OpenModelica Connection Editor (OMEdit) is a friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results. It is easy to use for establishing models and building connections, but does not support financial calculations and optimisations. 
+    OpenModelica Connection Editor (OMEdit) is a friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results. More details [here](https://is.gd/VkEQJn). More instruction can be seen in the end of this document. 
 
-    We normally use OMEdit for new model development, checking and debugging models, and demonstrating performance. We use `st` tools in the command-line environments to perform financial evaluation, optimisation, and uncertainty quantification (see it below).
+    OMEdit is easy to use for establishing models and building connections, but does not support financial calculations and optimisations. We normally use OMEdit for new model development, checking and debugging models, and demonstrating performance. We use `st` tools in the command-line environments to perform financial evaluation, optimisation, and uncertainty quantification (see it below).
 
 2. via MSYS2
 
@@ -152,30 +152,44 @@ There will be various output from the above command, but near to the end, you sh
 
 which indicates a calculated levelised cost of energy (LCOE) of 96.49 USD/MWh.
 
-## Install a text editor
+## View and modify models
 
-Now that you have SolarTherm up and running, you will want to view and edit some model files. 
+Now that you have SolarTherm up and running, you will want to view and edit some model files. You would have different ways to do so. Some options are shown below.
 
-If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++, and an extra step which is required to give you syntax highlighting of Modelica files:
+1. OMEdit
 
-1. Download the latest 64-bit installer for Notepad++. As of writing, it was [npp.7.9.Installer.x64.exe](https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v7.9/npp.7.9.Installer.x64.exe).
-2. Open Notepad++ and check that it works!
-3. Open [Modelica.xml](https://is.gd/WZn3N5) in your browser, then copy and paste the text into Notepad++.
-4. Save the file as `Modelica.xml` in the directory `%APPDATA%/Notepad++/userDefinedLangs` then restart Notepad++.
-5. To test this, open the file `c:\msys64\home\yourname\solartherm\examples\SimpleSystem.mo` and it should come up in colourful text, not black and white. You may have to choose 'Modelica' from the Language menu.
+    OpenModelica Connection Editor (OMEdit) is an advanced open source user friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results. More details [here](https://is.gd/VkEQJn).
+
+    Download of v1.17 final version is available [here](https://build.openmodelica.org/omc/builds/windows/releases/1.17/final/64bit/OpenModelica-v1.17.0-64bit.exe).
+
+    An instruction of running SolarTherm via OMEdit is available [here\(https://github.com/SolarTherm/SolarTherm/wiki/Running-SolarTherm-via-OMEdit).
+
+2. A text editor
+
+    If you already have a text editor that you like on Windows, you can use that to edit the Modelica `.mo` files. If not, we suggest Notepad++ and an extra step which is required to give you syntax highlighting of Modelica files:
+
+    1. Download the latest 64-bit installer for Notepad++. As of writing, it was [npp.7.9.Installer.x64.exe](https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v7.9/npp.7.9.Installer.x64.exe).
+    2. Open Notepad++ and check that it works!
+    3. Open [Modelica.xml](https://is.gd/WZn3N5) in your browser, then copy and paste the text into Notepad++.
+    4. Save the file as `Modelica.xml` in the directory `%APPDATA%/Notepad++/userDefinedLangs` then restart Notepad++.
+    5. To test this, open a modelica model file, for example `c:\msys64\home\yourname\solartherm\examples\SimpleSystem.mo`, and it should come up in colourful text, not black and white. You may have to choose 'Modelica' from the Language menu.
+
+3. Visual Studio
+
+   Visual Studio is easy to be installed via the Microsoft App store on a Windows 11 system. You can also have a Modelica `.mo` file in a highlighted colourful text by selecting/downloading a `Modelica` language option in Visual Studio.
 
 
-## Install OMEdit
-OpenModelica Connection Editor (OMEdit) is an advanced open source user friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results.
-https://is.gd/VkEQJn
 
-Download of v1.17 final version is available [here](https://build.openmodelica.org/omc/builds/windows/releases/1.17/final/64bit/OpenModelica-v1.17.0-64bit.exe)
+## Optional external software packages/libraries 
 
-An instruction of running SolarTherm via OMEdit is available [here\(https://github.com/SolarTherm/SolarTherm/wiki/Running-SolarTherm-via-OMEdit)
+This section is supposed to introduce the additional software packages/libraries that have been integrated with SolarTherm for more advanced system modelling. The external packages are listed below for a glance. `Solstice` and `Dakota` have been introduced in the sections above. Detailed instructions on installation and application of the other packages will be added in future.
 
+* [Solstice](https://www.meso-star.com/projects/solstice/solstice.html) (for Monte-Carlo ray tracing simulations)
+* [Dakota](https://dakota.sandia.gov/) (for optimisation and uncertainty quantification)
+* [glpk](https://www.gnu.org/software/glpk/) (for linear programming)
+* [gsl](https://www.gnu.org/software/gsl/) GNU Scientific Library (for Kriging surrogate models)
+* [SSC](https://github.com/NREL/ssc) SAM simulation core (for surrogate models)
+* [TensorFlow C API](https://www.tensorflow.org/install/lang_c) (for deploying surrogate models inside SolarTherm)
 
-## Install packages for surrogate modelling 
-
-To be added.
 
 
