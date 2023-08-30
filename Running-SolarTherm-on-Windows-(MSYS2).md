@@ -1,23 +1,41 @@
+There are two recommend ways to run SolarTherm models on a Windows system:
+
+1. via OMEdit
+
+    OpenModelica Connection Editor (OMEdit) is a friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results. It is easy to use for establishing models and building connections, but does not support financial calculations and optimisations. 
+
+    We normally use OMEdit for new model development, checking and debugging models, and demonstrating performance. We use `st` tools in the command-line environments to perform financial evaluation, optimisation, and uncertainty quantification (see it below).
+
+2. via MSYS2
+
+    MSYS2 is a light-weight Linux-like environment that runs natively within Windows. We use MSYS2 as a command-line for running simulations, post processing and checking the results using the `st` tools. More examples of what can be done with the various `st` tools is available [here](http://solartherm.readthedocs.io/en/latest/usage.html). 
+
+An instruction of installing MSYS2, building and running SolarTherm on Windows is shown in the following sections. 
+    
+    
 ## MSYS2
 
-MSYS2 is a light-weight Linux-like environment that runs natively within Windows. Installing it will require downloading of about 250 MB, and about 2 GB of free disk space. For SolarTherm, we use MSYS2 as a command-line for running simulations and checking the results.
+Installing it will require downloading of about 250 MB, and about 2 GB of free disk space. 
 
 1. Download and install MSYS2 on Windows: https://www.msys2.org/#installation
 
 2. Start the MSYS2 MinGW 64-bit command-line from the Start menu, as shown below:
 
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-MSYS2.png|alt=Screenshot]]
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/msys2-install-MSYS2.png|alt=Screenshot]]
 
 3. Install pacboy
 
-Copy the commands in the boxes below into the MinGW window
+Copy the commands in the boxes below into the MSYS2 MinGW window
 
 ```sh
 pacman -S pactoys
 ```
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-pacboy.png|alt=Screenshot]]
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/msys2-install-pacboy.png|alt=Screenshot]]
 
-4. Install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window). Please note that the `pacboy` command will ask you to confirm that you want all of the member packages of the 'toolchain' (you do want them) and then to confirm that you want to install a total of (currently) 172 dependency packages (yes, you do!):
+4. Install the required MSYS2 and Python packages 
+
+* Be careful to copy the full lines of text, and paste them into your MSYS2 MinGW Window. 
+* Please note that the `pacboy` command will ask you to confirm that you want all of the member packages of the 'toolchain' (you do want them) and then to confirm that you want to install a total of (currently) 172 dependency packages (yes, you do!):
 
 ```sh
 pacboy -S git: svn: wget: zip: unzip: tar: make: diffutils: patch: autoconf: automake: m4: pkg-config: libtool: bison: toolchain:p opencl-headers:p openblas:p hdf5:p python:p python-pip:p python-wheel:p python-pyzmq:p python-numpy:p python-scipy:p python-matplotlib:p python-pytest:p python-colorama:p python-openpyxl:p python-greenlet:p python-pyzmq:p glpk:p msmpi:p
@@ -30,9 +48,7 @@ python3 -m pip install scons DyMat pyswarm cma deap scoop solsticepy
 
 ## Install OpenModelica (OM) and Modelica Standard Library (MSL)
 
-We have prepared a tarball containing the OpenModelica compiler (version 1.19) as well as the core set of Modelica libraries (version 3.2.2), which are not yet available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach, but [see here](https://openmodelica.org/download/download-windows).
-
-Copy and paste the following commands line-by-line in the MinGW window to complete the installation.
+We have prepared a tarball containing the OpenModelica compiler (version 1.19) as well as the core set of Modelica libraries (version 3.2.2), which are not yet available directly in MSYS. Copy and paste the following commands line-by-line in the MSYS2 MinGW window to complete the installation.
 
 ```sh
 mkdir ~/omc-repo && cd ~/omc-repo         
@@ -42,31 +58,30 @@ pacboy -Sy --noconfirm omc:p openmodelica-msl:p
 omc --version
 ```
 You would expect the following outputs (see the figure attached):
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-om-msl.png|alt=Screenshot]]
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/msys2-install-om-msl.png|alt=Screenshot]]
 
+You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach, but [see here](https://openmodelica.org/download/download-windows).
 
 ## Install Solstice ray-tracing program
 
 SolarTherm is integrated with [Solstice](https://www.meso-star.com/projects/solstice/solstice.html) ray-tracing program to perform heliostat field design and optical performance simulations etc. You have installed the 'solsticepy' Python package in the previous installation process. The following are the steps to install the Solstice program:
 
-1. Download the installer: https://github.com/anustg/solstice-scripts/releases/download/v0.9.0-3/solstice-0.9.0.exe 
-2. The installer will guide you through the steps required to install Solstice. You can install it anywhere on your local computer. The function in `solsticepy` will find it automatically later.
-
-More information about 'solsticepy' is available here: https://github.com/anustg/solstice-scripts
+1. Download the installer from [here](https://github.com/anustg/solstice-scripts/releases/download/v0.9.0-3/solstice-0.9.0.exe) 
+2. Follow the steps in the installer to install Solstice. You can install it anywhere on your local computer. The function in `solsticepy` will find it automatically later. More information about `solsticepy` is available [here](https://github.com/anustg/solstice-scripts)
 
 To find out whether Soltice is successfully installed, the following command can be used in the MSYS2 MinGW window
 
 ```sh
-    python3 -c "import solsticepy;print(solsticepy.find_prog('solstice'))"
+python3 -c "import solsticepy;print(solsticepy.find_prog('solstice'))"
 ```
 
 An expected output would be:
-[[https://github.com/solartherm/solartherm/blob/master/doc/img/find-solstice.png|alt=Screenshot]] 
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/msys2-find-solstice.png|alt=Screenshot]] 
 
 
 ## Install MPIEXEC
 
-SolarTherm runs on parallel processors to accelerate simulations. Copy and paste the following commands into the MSYS2 Window to install mpiexec:
+SolarTherm runs on parallel processors to accelerate simulations. Copy and paste the following commands into the MSYS2 MinGW Window to install mpiexec:
 
 ```sh
 wget https://github.com/microsoft/Microsoft-MPI/releases/download/v10.1.1/msmpisetup.exe 
@@ -83,13 +98,12 @@ mpicc --version
 
 ## Install DAKOTA
 
-SolarTherm is integrated with [DAKOTA](https://dakota.sandia.gov) software to run more advanced optimisation and sensitivity simulations. Copy and paste the following commands into the MSYS2 Window to install DAKOTA. The default version of DAKOTA in this installation is version 6.17.0, but you can change it to any other versions by changing the version number (DAKVER).
+SolarTherm is integrated with [DAKOTA](https://dakota.sandia.gov) software to run more advanced optimisation and sensitivity simulations. Copy and paste the following commands into the MSYS2 MinGW Window to install DAKOTA. The default version of DAKOTA in this installation is version 6.17.0, but you can change it to any other versions by changing the version number (DAKVER).
 
 ```sh
 export DAKPLAT=windows.Windows.x64
 export DAKVER=6.17.0
 export PKGN=dakota-${DAKVER}-release-public-${DAKPLAT}-cli
-
 cd ~
 mkdir -p dakota-tmp 
 wget "[https://github.com/snl-dakota/dakota/releases/download/v${DAKVER}/${PKGN}.zip](https://github.com/snl-dakota/dakota/releases/download/v$%7BDAKVER%7D/$%7BPKGN%7D.zip)" 
@@ -110,9 +124,9 @@ You should see something that is similar to the following:
       Repository revision a32262a0e (2022-11-09) built Nov 11 2022 13:54:06.
 
        
-## Install SolarTherm
+## Build and install SolarTherm
 
-Once the above steps are completed, the steps follow the same as for the Linux instructions:
+Copy and paste the following in the MSYS2 MinGW window:
 
 ```sh
 cd ~ && git clone https://github.com/SolarTherm/SolarTherm.git solartherm 
@@ -123,10 +137,13 @@ scons install
 ```
 
 ## Run SolarTherm models
-    $ export PATH=$PATH:~/.local/bin
-    $ st env
-    $ cd ~/solartherm/examples
-    $ st_simulate SimpleSystem.mo
+```sh
+export PATH=$PATH:~/.local/bin
+export PATH="$PATH:/c/Program Files/Microsoft MPI/Bin"
+st env
+cd ~/solartherm/examples
+st_simulate SimpleSystem.mo
+```
 
 There will be various output from the above command, but near to the end, you should see the following calculated results (as of the version of Aug 2021):
 
@@ -152,9 +169,9 @@ If you already have a text editor that you like on Windows, you can use that to 
 OpenModelica Connection Editor (OMEdit) is an advanced open source user friendly graphical user interface that provides the users with easy‐to‐use model creation, connection editing, simulation of models, and plotting of results.
 https://is.gd/VkEQJn
 
-Download of v1.17 final version is available here: https://build.openmodelica.org/omc/builds/windows/releases/1.17/final/64bit/OpenModelica-v1.17.0-64bit.exe
+Download of v1.17 final version is available [here](https://build.openmodelica.org/omc/builds/windows/releases/1.17/final/64bit/OpenModelica-v1.17.0-64bit.exe)
 
-An instruction of running SolarTherm via OMEdit is available here: https://github.com/SolarTherm/SolarTherm/wiki/Running-SolarTherm-via-OMEdit
+An instruction of running SolarTherm via OMEdit is available [here\(https://github.com/SolarTherm/SolarTherm/wiki/Running-SolarTherm-via-OMEdit)
 
 
 ## Install packages for surrogate modelling 
