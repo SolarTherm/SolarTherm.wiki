@@ -2,101 +2,125 @@
 
 MSYS2 is a light-weight Linux-like environment that runs natively within Windows. Installing it will require downloading of about 250 MB, and about 2 GB of free disk space. For SolarTherm, we use MSYS2 as a command-line for running simulations and checking the results.
 
-1. Install MSYS2 in Windows: https://www.msys2.org/#installation
-2. Start the MSYS2 MinGW 64-bit command-line from the Start menu, and then type the commands as shown below (without the '$' prompt!)
+1. Download and install MSYS2 on Windows: https://www.msys2.org/#installation
 
-   - To update system
+2. Start the MSYS2 MinGW 64-bit command-line from the Start menu, as shown below:
 
-         $ pacman -Syu
-         $ pacman -Su
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-MSYS2.png|alt=Screenshot]]
 
-   - To make the installation process move faster, you should generate the group and passwd files on the host by the following commands
+3. Install pacboy
 
-         $ mkpasswd -l -c > /etc/passwd
-         $ mkgroup -l -c > /etc/group
+Copy the commands in the boxes below into the MinGW window
 
-     Then, open /etc/nsswitch.conf in the directory of the MSYS2 package that you installed (e.g. C:\msys64\etc\nsswitch.conf), using a text editor, and change
+```sh
+pacman -S pactoys
+```
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-pacboy.png|alt=Screenshot]]
 
-         >> passwd: files #db
-         >> group: files #db
+4. Install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window). Please note that the `pacboy` command will ask you to confirm that you want all of the member packages of the 'toolchain' (you do want them) and then to confirm that you want to install a total of (currently) 172 dependency packages (yes, you do!):
 
-   - Install the required MSYS2 and Python packages that OpenModelica needs (be careful to copy the full lines of text, and paste them into your MSYS2 Window). Please note that the `pacman` command will ask you to confirm that you want all of the member packages of the 'toolchain' (you do want them) and then to confirm that you want to install a total of (currently) 172 dependency packages (yes, you do!):
+```sh
+pacboy -S git: svn: wget: zip: unzip: tar: make: diffutils: patch: autoconf: automake: m4: pkg-config: libtool: bison: toolchain:p opencl-headers:p openblas:p hdf5:p python:p python-pip:p python-wheel:p python-pyzmq:p python-numpy:p python-scipy:p python-matplotlib:p python-pytest:p python-colorama:p python-openpyxl:p python-greenlet:p python-pyzmq:p glpk:p msmpi:p
+```
+5. Install Python dependencies
 
-         $ pacman -S --needed git svn wget zip unzip tar make diffutils patch autoconf automake m4 pkg-config libtool bison
-         $ pacman -S --needed mingw-w64-x86_64-{toolchain,opencl-headers,openblas,gcc,binutils,hdf5,pkgconf,python,python-pip,python-wheel,python-pyzmq,python-numpy,python-scipy,python-matplotlib,glpk,msmpi}       
-         $ python3 -m pip install scons DyMat cma solsticepy openpyxl colorama pytest
+```sh
+python3 -m pip install scons DyMat pyswarm cma deap scoop solsticepy 
+```
 
-## Install OpenModelica
+## Install OpenModelica (OM) and Modelica Standard Library (MSL)
 
-We have prepared a tarball containing the OpenModelica compiler (version 1.14) as well as the core set of Modelica libraries (version 3.2.2), which are not yet available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach, but [see here](https://openmodelica.org/download/download-windows).
+We have prepared a tarball containing the OpenModelica compiler (version 1.19) as well as the core set of Modelica libraries (version 3.2.2), which are not yet available directly in MSYS. You can alternatively download and install the full Windows installer for OpenModelica -- we have not provided instructions for that approach, but [see here](https://openmodelica.org/download/download-windows).
 
-In your MinGW 64-bit command window:
+Copy and paste the following commands line-by-line in the MinGW window to complete the installation.
 
-    $ cd ~
-    $ mkdir -p ~/.local
-    $ tar zxv -C ~/.local < <(wget "https://cloudstor.aarnet.edu.au/plus/s/BktvwWvCdgboDY6/download" -q -O-)
-  
+```sh
+mkdir ~/omc-repo && cd ~/omc-repo         
+wget -qO- "https://cloudstor.aarnet.edu.au/plus/s/ex7S4y8QzlDjQCY/download" | bsdtar -xvf- 
+echo -e "[openmodelica]\nSigLevel=Never\nServer=file://$PWD" >> /etc/pacman.conf 
+pacboy -Sy --noconfirm omc:p openmodelica-msl:p 
+omc --version
+```
+You would expect the following outputs (see the figure attached):
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/install-om-msl.png|alt=Screenshot]]
+
 
 ## Install Solstice ray-tracing program
 
 SolarTherm is integrated with [Solstice](https://www.meso-star.com/projects/solstice/solstice.html) ray-tracing program to perform heliostat field design and optical performance simulations etc. You have installed the 'solsticepy' Python package in the previous installation process. The following are the steps to install the Solstice program:
+
 1. Download the installer: https://github.com/anustg/solstice-scripts/releases/download/v0.9.0-3/solstice-0.9.0.exe 
-2. The installer will guide you through the steps required to install Solstice. You can install it anywhere on your local computer. The function in 'solsticepy' will find it automatically later.
+2. The installer will guide you through the steps required to install Solstice. You can install it anywhere on your local computer. The function in `solsticepy` will find it automatically later.
 
 More information about 'solsticepy' is available here: https://github.com/anustg/solstice-scripts
 
+To find out whether Soltice is successfully installed, the following command can be used in the MSYS2 MinGW window
 
-# Install MPIEXEC
+```sh
+    python3 -c "import solsticepy;print(solsticepy.find_prog('solstice'))"
+```
+
+An expected output would be:
+[[https://github.com/solartherm/solartherm/blob/master/doc/img/find-solstice.png|alt=Screenshot]] 
+
+
+## Install MPIEXEC
 
 SolarTherm runs on parallel processors to accelerate simulations. Copy and paste the following commands into the MSYS2 Window to install mpiexec:
 
-        $ wget "https://github.com/microsoft/Microsoft-MPI/releases/download/v10.1.1/msmpisetup.exe"
-        $ cmd /C "start msmpisetup.exe -unattend -force"
-
+```sh
+wget https://github.com/microsoft/Microsoft-MPI/releases/download/v10.1.1/msmpisetup.exe 
+start msmpisetup.exe -unattend -force 
+```
 To test if mpiexec is successfully installed, try the following commands:
 
-        $ export PATH=$PATH:~/.local/bin
-        $ export PATH="$PATH:/c/Program Files/Microsoft MPI/Bin"
-        $ mpiexec
-        $ mpicc --version
+```sh
+export PATH=$PATH:~/.local/bin
+export PATH="$PATH:/c/Program Files/Microsoft MPI/Bin"
+mpiexec
+mpicc --version
+```
 
 ## Install DAKOTA
 
-SolarTherm is integrated with [DAKOTA](https://dakota.sandia.gov) software to run more advanced optimisation and sensitivity simulations. Copy and paste the following commands into the MSYS2 Window to install DAKOTA. The default version of DAKOTA in this installation is version 6.14.0, but you can change it to any other versions by changing the version number for DAKVER.
+SolarTherm is integrated with [DAKOTA](https://dakota.sandia.gov) software to run more advanced optimisation and sensitivity simulations. Copy and paste the following commands into the MSYS2 Window to install DAKOTA. The default version of DAKOTA in this installation is version 6.17.0, but you can change it to any other versions by changing the version number (DAKVER).
 
-        $ export DAKPLAT=Windows.x64
-        $ export DAKVER=6.14.0
-        $ export PKGN=dakota-${DAKVER}-release-public-${DAKPLAT}-cli
-        $ export DIRN=dakota-${DAKVER}.${DAKPLAT}
-        $ cd ~
-        $ mkdir -p dakota-tmp
-        $ wget "https://dakota.sandia.gov/sites/default/files/distributions/public/${PKGN}.zip"
-        $ cd dakota-tmp
-        $ unzip ~/$PKGN
-        $ cp -R $DIRN/* ~/.local/
-        
+```sh
+export DAKPLAT=windows.Windows.x64
+export DAKVER=6.17.0
+export PKGN=dakota-${DAKVER}-release-public-${DAKPLAT}-cli
+
+cd ~
+mkdir -p dakota-tmp 
+wget "[https://github.com/snl-dakota/dakota/releases/download/v${DAKVER}/${PKGN}.zip](https://github.com/snl-dakota/dakota/releases/download/v$%7BDAKVER%7D/$%7BPKGN%7D.zip)" 
+cd dakota-tmp 
+unzip ~/$PKGN 
+mkdir -p ~/.local 
+cp -R $PKGN/* ~/.local/       
+```
 To test if DAKOTA is successfully installed, try the following commands: 
-       
-        $ export PATH=$PATH:~/.local/bin
-        $ dakota --version		
+```sh   
+export PATH=$PATH:~/.local/bin
+dakota --version		
+```
 
 You should see something that is similar to the following:
 
-        Dakota version 6.14 released May 17 2021.
-        Repository revision 382229e53 (2021-05-12) built May 13 2021 01:29:57. 
+      Dakota version 6.17 released Nov. 15 2022.
+      Repository revision a32262a0e (2022-11-09) built Nov 11 2022 13:54:06.
 
        
 ## Install SolarTherm
 
 Once the above steps are completed, the steps follow the same as for the Linux instructions:
 
-    $ cd ~
-    $ git clone https://github.com/solartherm/solartherm.git solartherm
-    $ cd solartherm
-    $ git checkout master
-    $ export PATH=$PATH:~/.local/bin
-    $ scons
-    $ scons install
+```sh
+cd ~ && git clone https://github.com/SolarTherm/SolarTherm.git solartherm 
+cd solartherm
+export PATH=$PATH:~/.local/bin 
+scons 
+scons install 
+```
 
 ## Run SolarTherm models
     $ export PATH=$PATH:~/.local/bin
@@ -136,4 +160,5 @@ An instruction of running SolarTherm via OMEdit is available here: https://githu
 ## Install packages for surrogate modelling 
 
 To be added.
+
 
