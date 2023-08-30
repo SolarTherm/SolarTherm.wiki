@@ -1,102 +1,121 @@
-At this point, the recommended Linux distribution for using SolarTherm is Ubuntu 18.04. We are working to check Ubuntu 20.04 support.
+The latest SolarTherm package is tested for
+* Ubuntu: 20.04
+* Python: 3.8
+* OpenModelica: 1.17.0 and 1.18.1
 
-**Outdated -- our latest work in the 'master-m' branch has switched to the use of SCons for our build process, and works correctly now on both Linux (Ubuntu 18.04 and 20.04) and Windows (MSYS2). See the `.github/workflows/main.yml` and `.github/workflows/msys2.yml` files for some initial clues about this new process. We will be updating this documentation shortly.**
+All tests are passed via Github Actions. See the details available [here](https://github.com/SolarTherm/SolarTherm/actions). The following is an instruction to build SolarTherm on Ubuntu 20.04.
 
 # Ubuntu 20.04.1 LTS
 
-*In progress*. Ubuntu 20.04 makes use of Python3, so our instructions now make use of Python3 for the SolarTherm Python wrapper scripts.
+Open a terminal window and type the commands in the following boxes. You will need 'root' privileges on the machine to be able to install the necessary packages.
+
+1. Install OpenModelica
+
+* Specify the versions of OpenModelica (OM) and Modelica Standard Library (MSL), for example:
 
 ```sh
-for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
-wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
-sudo apt update
-sudo apt install openmodelica omlib-modelica-3.2.2
-# install solartherm dependencies:
-sudo apt-get install git cmake python3-scipy python3-matplotlib python3-pip
-sudo pip3 install dymat pyswarm cma deap scoop
-cd ~
-git clone https://github.com/SolarTherm/SolarTherm.git solartherm
-cd ~/solartherm
-cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
+OM=1.17.0
+MSL=3.2.3
 ```
 
-Current issue: Python module installation does not complete. A manual tweak is needed. In `src/python/CMakeLists.txt`, make the following change:
+* Install OM, MSL and glpk
 
 ```sh
-#find_program(PYTHON "python")
-find_program(PYTHON "python3")
+echo "deb https://build.openmodelica.org/omc/builds/linux/releases/${OM}/ `lsb_release -cs` release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install build-essential omc omlib-modelica-${MSL} libglpk-dev
+sudo apt install openmodelica
 ```
 
-After making this change, the final step completes successfully. The example problem using `SimpleSystem.mo` (details below) then works as intended. *HOWEVER*, there are still components of SolarTherm that currently depend on embedding Python2 functionality, which still need to be migrated before all aspects of SolarTherm can be used with Python3.
+2. Install SolarTherm dependencies
 
-# Ubuntu 18.04.5 LTS
+* If pip is not installed on your machine, install it first by
+```sh
+sudo apt install python3-pip
+sudo apt install python3-testresources
+```
 
-Open a terminal window and type the following. You will need 'root' privileges on the machine to be able to install the necessary packages.
+* Install Python dependencies
 
 ```sh
-# install openmodelica:
-for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt
-wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
-sudo apt update
-sudo apt install openmodelica omlib-modelica-3.2.2
-# install solartherm dependencies:
-sudo apt-get install git cmake python-scipy python-matplotlib python-pip
-sudo pip2 install dymat pyswarm cma pyevolve deap scoop
-# install solartherm:
-git clone https://github.com/SolarTherm/SolarTherm.git solartherm
-cd solartherm
-cmake -DCMAKE_INSTALL_PREFIX=~/.local -DFORCE_PYTHON_PREFIX=0 && make -j4 install
+python3 -m pip install --upgrade pip
+python3 -m pip install --upgrade setuptools wheel
+python3 -m pip install scons scipy matplotlib DyMat pyswarm cma pytest openpyxl distro colorama
 ```
 
-Everything is installed then in `~/.local` (the hidden folder `.local` within your home directory `~` -- use `ls -la ~` to see it)
+3. Install Solstice and solsticepy
 
-To set up the environment variables so that you can run SolarTherm scripts, use `source ~/solartherm/src/env/st_local_env`. Having done that, you should be able to run:
+[Solstice](https://www.meso-star.com/projects/solstice/solstice.html) is an open-source command-line Monte-Carlo ray tracing (MCRT) software that is developed by Meso-star. [Solsticepy](https://github.com/anustg/solstice-scripts) is an open-source Python package that is developed by the ANU team. It is a Solstice Python wrapper that contains functions for heliostat field design, flux map analysis and annual optical performance simulations. They are integrated with SolarTherm for optical design and analyses.
 
 ```sh
-cd ~/solartherm/examples
-st_simulate SimpleSystem.mo
+python3 -m pip install solsticepy 
+sudo apt install libpolyclipping-dev libtbb-dev libyaml-dev  libgomp1
+export UBVER=`lsb_release -cs`
+export SOLSTICEURL="https://cloudstor.aarnet.edu.au/plus/s/TaoO6XnrGRiwoiC/download?path=%2F&files=solstice-0.9.1-x86_64-$UBVER.tar.gz"
+sudo tar zxv --strip-components=3 -C /usr/local < <(wget "$SOLSTICEURL" -q -O-)
+export PATH=$PATH:/usr/local/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
 
-The key lines of output to check are (there will be other warnings and output, too):
-```
-index,epy (MWh/year),lcoe ($/MWh),capf (%),srev ($)
-0,352.558326091,96.4900803985,40.246384257,16518.5840944
-```
-And you can make a plot of a few variables from the output file as follows (see below for expected output):
+To test Solstice is successfully installed:
 ```sh
-st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
+solstice --version
 ```
+You would see `Solstice 0.9.0`.
 
-# Ubuntu 16.04.6 LTS
-Note: currently we are using the `release` version of OpenModelica (i.e. '1.14.2').
 
-```sh
-for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` release"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
-#for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` stable"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
-#for deb in deb deb-src; do echo "$deb http://build.openmodelica.org/apt `lsb_release -cs` nightly"; done | sudo tee /etc/apt/sources.list.d/openmodelica.list
-wget -q http://build.openmodelica.org/apt/openmodelica.asc -O- | sudo apt-key add - 
-sudo apt update
-# sudo apt install omlib-modelica-3.2.1 # use the earlier version if you experience difficulties with 3.2.2 or 3.2.3
-# sudo apt install omlib-.* # other additional modelica libraries are optional
-sudo apt install openmodelica omlib-modelica-3.2.2
-```
-Note, if you have any of the OpenModelica packages already installed on your system, it is recommended that you remove them before running the steps above. If SolarTherm is build against one version of OpenModelica, and then another version of OpenModelica is later installed, SolarTherm needs to be re-built.
+4. Install DAKOTA
 
-Next, download the SolarTherm dependencies then download and build the SolarTherm code.
+[Dakota](https://dakota.sandia.gov/) is a free software package developed by Sandia National Laboritories. It is integrated here for optimisation and uncertainty quantification.
 
 ```sh
-cd ~
-sudo apt-get install git cmake python-scipy python-matplotlib python-pip
-sudo pip2 install dymat pyswarm cma pyevolve deap scoop
-git clone https://github.com/SolarTherm/SolarTherm.git solartherm
-cd solartherm
-cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
+sudo apt install openmpi-bin libltdl7 liblapack3 libhwloc15 \
+  libgslcblas0 libquadmath0 libboost-regex1.71.0 libgsl23 \
+  libevent-2.1-7 libgfortran5 libboost-filesystem1.71.0 libopenmpi3 \
+  libicu66 libblas3 libstdc++6 libevent-pthreads-2.1-7 \
+  libboost-serialization1.71.0
+OS=ubuntu-20.04
+DAKOTA_VERSION=6.17.0
+export PKGN=dakota-${DAKOTA_VERSION}-${OS}-x86_64-jp
+export DAKURL="https://cloudstor.aarnet.edu.au/plus/s/TaoO6XnrGRiwoiC/download?path=%2F&files=$PKGN.tar.gz"
+sudo tar zxv --strip-components=3 -C /usr/local < <(wget "$DAKURL" -q -O-)
+export PATH=$PATH:/usr/local/bin   
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib  
 ```
+
+To test whether DAKOTA is successfully installed:
+```sh
+dakota --version
+export PYTHONPATH=$PYTHONPATH:/usr/local/share/dakota/Python
+python3 -c "import dakota.interfacing;print(dakota.interfacing.__file__)"
+```
+
+The version of DAKOTA and the `__init__` path will be shown.
+
+5. Build and install SolarTherm
+
+```sh
+sudo apt install git
+git clone https://github.com/SolarTherm/SolarTherm.git SolarTherm
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+export PYTHONPATH=$PYTHONPATH:/usr/local/share/dakota/Python
+cd SolarTherm
+scons
+scons install
+```
+
+Everything is installed in the default paths. It is recommend to update the `LD_LIBRARY_PATH` and `PYTHONPATH` in the bash profile so that you don't need to export the path every time before using/building SolarTherm. For example, open the file `~/.bashrc` by a text editor and put the following two lines at the end of the file.
+
+```sh
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+export PYTHONPATH=$PYTHONPATH:/usr/local/share/dakota/Python
+```
+
 To quickly test that everything is running,
 
 ```sh
 cd ~/solartherm/examples
-. ../src/env/st_local_env
 st_simulate SimpleSystem.mo
 st_plotmat SimpleSystem_res_0.mat Q_flow_rec:wea.wbus.dni E P_elec 
 ```
@@ -105,10 +124,16 @@ This last command will open a window with which you can see the full year simula
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/simplesystem-plot.png|alt=Screenshot]]
 
+The key lines of output to check are (there will be other warnings and output, too):
+```
+index,epy (MWh/year),lcoe ($/MWh),capf (%),srev ($)
+0,352.558326091,96.4900803985,40.246384257,16518.5840944
+```
+
 And you can keep going with other simulations. If you want to remove the <env> variables without closing your terminal, you can run
 
 ```sh
-st_deactivate
+exit
 ```
 
 See the [Tutorial](http://solartherm.readthedocs.io/en/latest/tutorial.html) if you want to see more examples of what can be done with [the various 'st_' scripts](http://solartherm.readthedocs.io/en/latest/usage.html).
@@ -118,5 +143,27 @@ If you later want to update your code to use newer stuff from this git repositor
 ```sh
 cd ~/solartherm
 git pull
-cmake -DCMAKE_INSTALL_PREFIX=~/.local && make -j4 install
+scons
+scons intall
+```
+
+Note, if you have any of the OpenModelica packages already installed on your system, it is recommended that you remove them before running the steps above. An instruction of removing a OM package is attached below. If SolarTherm is build against one version of OpenModelica, and then another version of OpenModelica is later installed, SolarTherm needs to be re-built.
+
+* For OM >= 1.20
+
+```sh
+sudo apt remove omc omlibrary openmodelica
+sudo apt autoremove
+```
+
+* For OM <= 1.18
+
+```sh
+sudo apt remove omc omlib-modelica-3.2.3 openmodelica
+sudo apt autoremove
+```
+
+
+
+
 ```
