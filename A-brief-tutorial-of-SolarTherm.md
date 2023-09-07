@@ -1,24 +1,4 @@
-This a brief tutorial about SolarTherm that involves using a simple energy balance model of a concentrated solar power (CSP) system in SolarTherm to evaluate its annual energy production and levelised cost of electricity. This was originally developed by Armando Fontalvo, Ye Wang and John Pye in Oct 2020 for  an undergraduate course called [Solar Thermal Technologies](https://programsandcourses.anu.edu.au/course/engn4525) at the Australian National University (ANU). The following sections are included in this tutorial:
-
-[1. A brief introduction of concentrated solar power (CSP) system](#1-introduction)
-
-[2. A brief introduction of SolarTherm and OpenModelica](#2-solartherm-and-openmodelica)
-
-[3. CSP system modelling example using SolarTherm](#3-csp-system-modelling-example-using-solartherm)
-
-  [3.1. Parameters](#31-parameters)
-
-  [3.2. Variables](#32-variables)
-
-  [3.3. Component modelling](#33-component-modelling)
-
-  [3.4. System cost](#34-system-cost)
-
-  [3.5. LCOE](#35-lcoe)
-
-  [3.6. Running the case from a command line](#36-running-the-case-from-a-command-line)
-
-[4. Questions to think](#4-questions-to-think) 
+This a brief tutorial about SolarTherm that involves using a simple energy balance model of a concentrated solar power (CSP) system in SolarTherm to evaluate its annual energy production and levelised cost of electricity. This was originally developed by Armando Fontalvo, Ye Wang and John Pye in Oct 2020 for  an undergraduate course called [Solar Thermal Technologies](https://programsandcourses.anu.edu.au/course/engn4525) at the Australian National University (ANU). The tutorial sections are visible at the right of this page.
 
 # 1. Introduction
 
