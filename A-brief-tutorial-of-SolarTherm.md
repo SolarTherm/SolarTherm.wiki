@@ -249,7 +249,7 @@ From the figures below you can see that the 7-hour case produces more energy bec
 
 [[https://github.com/solartherm/solartherm/blob/master/doc/img/tutorial-example_7h.png|alt=screenshot]] 
 
-# 4. Questions to think
+# 4. Questions to consider
 
 This section contains several questions to think about and to check how you have learnt SolarTherm. The figure below (Source from NREL System Advisor Model) shows a schematic diagram of a two-tank CSP plant using solar salt as the heat transfer fluid and storage medium. 
 
