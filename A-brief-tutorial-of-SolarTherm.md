@@ -265,36 +265,36 @@ The table below presents the default parameters of a 110 MWe of such kind CSP pl
 
 3. Use the `SimpleSystem` to simulate the CSP plant in the Table but considering the following hours of storage: 8 h, 12 h, 16h and 18h.
 
-  (a) Plot and identify the trend in the annual energy output and the capacity factor when the storage hours are increased. 
+    - (a) Plot and identify the trend in the annual energy output and the capacity factor when the storage hours are increased. 
 
-  (b) Based on the behaviour of DNI (`I_dni`), receiver output (`Q_flow,chg`), stored energy (`E`), and electricity output (`P_elec`) for one week in summer and one week in winter, justify the trend from question 3(a). 
+    - (b) Based on the behaviour of DNI (`I_dni`), receiver output (`Q_flow,chg`), stored energy (`E`), and electricity output (`P_elec`) for one week in summer and one week in winter, justify the trend from question 3(a). 
 
-  (c) Plot and identify the trend in LCOE. Based on this trend, is it better to design CSP plants for low-capacity storage or high capacity storage? Justify your answer. 
+    - (c) Plot and identify the trend in LCOE. Based on this trend, is it better to design CSP plants for low-capacity storage or high capacity storage? Justify your answer. 
 
 
 4. Use the `SimpleSystem` to simulate the CSP plant in the Table but considering the following number of heliostats: 7000, 9000, 11000. Hint: 
 
-  (a) Plot and identify the trend in the annual energy output and the capacity factor when the area of collector (field area) is increased.
+    - (a) Plot and identify the trend in the annual energy output and the capacity factor when the area of collector (field area) is increased.
 
-  (b) Based on the behaviour of DNI, receiver output, stored energy, and electricity output for one week in summer and one week in winter, justify the trend from question 4(a).
+    - (b) Based on the behaviour of DNI, receiver output, stored energy, and electricity output for one week in summer and one week in winter, justify the trend from question 4(a).
   
-  (c) Plot and identify the trend in LCOE. Based on this trend, is it better to design CSP plants with smaller or larger fields? Is it reasonable to make this decision based on a constant optical efficiency? Justify your answer. 
+    - (c) Plot and identify the trend in LCOE. Based on this trend, is it better to design CSP plants with smaller or larger fields? Is it reasonable to make this decision based on a constant optical efficiency? Justify your answer. 
 
 5. Use the `SimpleSystem` to simulate the CSP plant in the Table but considering the following receiver efficiencies: 70%, 80% and 90%.
 
-  (a) Plot and identify the trend in the annual energy output and the capacity factor when the receiver efficiency is increased. 
+    - (a) Plot and identify the trend in the annual energy output and the capacity factor when the receiver efficiency is increased. 
 
-  (b) Based on the behaviour of DNI, receiver output, stored energy, and electricity output for one week in summer and one week in winter, justify the trend from question 5(a).
+    - (b) Based on the behaviour of DNI, receiver output, stored energy, and electricity output for one week in summer and one week in winter, justify the trend from question 5(a).
 
-  (c) Plot and identify the trend in LCOE. Is it reasonable to select the high-efficiency receiver under the assumptions of the `SimpleSystem`? Justify your answer. 
+    - (c) Plot and identify the trend in LCOE. Is it reasonable to select the high-efficiency receiver under the assumptions of the `SimpleSystem`? Justify your answer. 
 
 6. By using the `SimpleSystem` and the parameters from the Table, find the optimum hours of storage and number of heliostats that minimises LCOE. 
 
 7. How does the `SimpleSystem` model work and how does Modelica solve equations? More to check here:
   
-   * [SolarTherm Documentation](https://solartherm.readthedocs.io/en/latest)
+    - [SolarTherm Documentation](https://solartherm.readthedocs.io/en/latest)
 
-   * [Modelica Models, Examples and Libraries](https://modelica.university/)
+    - [Modelica Models, Examples and Libraries](https://modelica.university/)
 
 8. Consider about the receiver model. Instead of using a constant receiver efficiency, how to physically evaluate the receiver efficiency with surface temperature, emissivity, external heat transfer coefficient and ambient temperature that provided in the weather file?  
 	
