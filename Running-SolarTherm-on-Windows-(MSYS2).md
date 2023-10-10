@@ -106,7 +106,7 @@ export DAKVER=6.17.0
 export PKGN=dakota-${DAKVER}-release-public-${DAKPLAT}-cli
 cd ~
 mkdir -p dakota-tmp 
-wget "[https://github.com/snl-dakota/dakota/releases/download/v${DAKVER}/${PKGN}.zip](https://github.com/snl-dakota/dakota/releases/download/v$%7BDAKVER%7D/$%7BPKGN%7D.zip)" 
+wget "https://github.com/snl-dakota/dakota/releases/download/v${DAKVER}/${PKGN}.zip"
 cd dakota-tmp 
 unzip ~/$PKGN 
 mkdir -p ~/.local 
