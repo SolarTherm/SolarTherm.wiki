@@ -52,7 +52,7 @@ python3 -m pip install scons scipy matplotlib DyMat pyswarm cma pytest openpyxl 
 python3 -m pip install solsticepy 
 sudo apt install libpolyclipping-dev libtbb-dev libyaml-dev  libgomp1
 export UBVER=`lsb_release -cs`
-export SOLSTICEURL="https://cloudstor.aarnet.edu.au/plus/s/TaoO6XnrGRiwoiC/download?path=%2F&files=solstice-0.9.1-x86_64-$UBVER.tar.gz"
+export SOLSTICEURL="https://github.com/anustg/installation-packages/releases/download/omc-dakota-solstice-installation/solstice-${SOLSTICEVER}-x86_64-$UBVER.tar.gz"
 sudo tar zxv --strip-components=3 -C /usr/local < <(wget "$SOLSTICEURL" -q -O-)
 export PATH=$PATH:/usr/local/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
@@ -78,7 +78,7 @@ sudo apt install openmpi-bin libltdl7 liblapack3 libhwloc15 \
 OS=ubuntu-20.04
 DAKOTA_VERSION=6.17.0
 export PKGN=dakota-${DAKOTA_VERSION}-${OS}-x86_64-jp
-export DAKURL="https://cloudstor.aarnet.edu.au/plus/s/TaoO6XnrGRiwoiC/download?path=%2F&files=$PKGN.tar.gz"
+export DAKURL="https://github.com/anustg/installation-packages/releases/download/omc-dakota-solstice-installation/$PKGN.tar.gz"
 sudo tar zxv --strip-components=3 -C /usr/local < <(wget "$DAKURL" -q -O-)
 export PATH=$PATH:/usr/local/bin   
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib  
