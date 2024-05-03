@@ -52,7 +52,7 @@ We have prepared a tarball containing the OpenModelica compiler (version 1.19) a
 
 ```sh
 mkdir ~/omc-repo && cd ~/omc-repo         
-wget -qO- "https://cloudstor.aarnet.edu.au/plus/s/ex7S4y8QzlDjQCY/download" | bsdtar -xvf- 
+wget -qO- "https://github.com/yewang726/SolarTherm/releases/download/omc-packages-mingw64/omc-files.zip" | bsdtar -xvf- 
 echo -e "[openmodelica]\nSigLevel=Never\nServer=file://$PWD" >> /etc/pacman.conf 
 pacboy -Sy --noconfirm omc:p openmodelica-msl:p 
 omc --version
