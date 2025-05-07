@@ -52,6 +52,7 @@ python3 -m pip install scons scipy matplotlib DyMat pyswarm cma pytest openpyxl 
 python3 -m pip install solsticepy 
 sudo apt install libpolyclipping-dev libtbb-dev libyaml-dev  libgomp1
 export UBVER=`lsb_release -cs`
+export SOLSTICEVER=0.9.1
 export SOLSTICEURL="https://github.com/anustg/installation-packages/releases/download/omc-dakota-solstice-installation/solstice-${SOLSTICEVER}-x86_64-$UBVER.tar.gz"
 sudo tar zxv --strip-components=3 -C /usr/local < <(wget "$SOLSTICEURL" -q -O-)
 export PATH=$PATH:/usr/local/bin
@@ -62,7 +63,7 @@ To test Solstice is successfully installed:
 ```sh
 solstice --version
 ```
-You would see `Solstice 0.9.0`.
+You would see `Solstice 0.9.1`.
 
 
 4. Install DAKOTA
